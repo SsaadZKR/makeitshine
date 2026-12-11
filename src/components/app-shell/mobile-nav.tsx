@@ -1,0 +1,219 @@
+"use client";
+
+import * as React from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import {
+  Bell,
+  Compass,
+  House,
+  LogOut,
+  MessagesSquare,
+  MoreHorizontal,
+  Settings,
+  Shield,
+  Sparkles,
+  Trophy,
+  UserRound,
+} from "lucide-react";
+import { toast } from "sonner";
+
+import { signOutAction } from "@/app/actions/auth";
+import { Brand } from "@/components/brand";
+import { ThemeToggle } from "@/components/theme-toggle";
+import { UserAvatar } from "@/components/user-avatar";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import { mobileNavItems } from "@/lib/site";
+import { cn } from "@/lib/utils";
+
+import type { ShellViewer } from "./sidebar";
+
+const icons = {
+  house: House,
+  compass: Compass,
+  sparkles: Sparkles,
+  "messages-square": MessagesSquare,
+  trophy: Trophy,
+} as const;
+
+function SignOut() {
+  const [pending, startTransition] = React.useTransition();
+
+  return (
+    <button
+      type="button"
+      disabled={pending}
+      onClick={() =>
+        startTransition(async () => {
+          const result = await signOutAction();
+          if (result && !result.ok) toast.error(result.error);
+        })
+      }
+      className="flex h-10 w-full items-center gap-3 rounded-lg px-2.5 text-left text-[13.5px] font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:opacity-50"
+    >
+      <LogOut className="size-[17px]" strokeWidth={1.8} />
+      {pending ? "Signing out…" : "Sign out"}
+    </button>
+  );
+}
+
+export function MobileNav({
+  viewer,
+  unread,
+  isDemo,
+}: {
+  viewer: ShellViewer;
+  unread: number;
+  isDemo: boolean;
+}) {
+  const pathname = usePathname();
+  const [open, setOpen] = React.useState(false);
+  const isStaff = viewer?.role === "admin" || viewer?.role === "moderator";
+
+  return (
+    <>
+      <div className="fixed inset-x-0 top-0 z-40 flex h-14 items-center justify-between border-b border-border bg-background/90 px-4 backdrop-blur lg:hidden">
+        <Brand href={viewer ? "/dashboard" : "/"} compact />
+        <div className="flex items-center gap-1">
+          <Button variant="ghost" size="icon-sm" asChild>
+            <Link href="/notifications" aria-label="Notifications" className="relative">
+              <Bell className="size-[18px]" />
+              {unread > 0 ? (
+                <span className="absolute top-1.5 right-1.5 size-1.5 rounded-full bg-brand ring-2 ring-background" />
+              ) : null}
+            </Link>
+          </Button>
+          <ThemeToggle />
+        </div>
+      </div>
+
+      <nav
+        aria-label="Primary"
+        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-border bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
+      >
+        {mobileNavItems.map((item) => {
+          const Icon = icons[item.icon];
+          const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={cn(
+                "flex min-h-14 flex-col items-center justify-center gap-1 text-[10px] font-medium text-muted-foreground",
+                active && "text-foreground"
+              )}
+            >
+              <Icon className="size-[19px]" strokeWidth={active ? 2.2 : 1.8} />
+              {item.label}
+              <span className={cn("h-0.5 w-4 rounded-full", active ? "bg-brand" : "bg-transparent")} />
+            </Link>
+          );
+        })}
+        <Sheet open={open} onOpenChange={setOpen}>
+          <SheetTrigger asChild>
+            <button
+              type="button"
+              className="flex min-h-14 flex-col items-center justify-center gap-1 text-[10px] font-medium text-muted-foreground"
+            >
+              <MoreHorizontal className="size-[19px]" strokeWidth={1.8} />
+              More
+              <span className="h-0.5 w-4 rounded-full bg-transparent" />
+            </button>
+          </SheetTrigger>
+          <SheetContent side="right" className="w-[300px] p-0">
+            <SheetHeader className="border-b border-border p-5 text-left">
+              <SheetTitle className="sr-only">More navigation</SheetTitle>
+              <SheetDescription className="sr-only">All pages and account options</SheetDescription>
+              {viewer ? (
+                <Link
+                  href={`/profile/${viewer.username}`}
+                  onClick={() => setOpen(false)}
+                  className="flex items-center gap-3"
+                >
+                  <UserAvatar name={viewer.display_name} src={viewer.avatar_url} size="lg" />
+                  <span>
+                    <span className="block text-sm font-medium">{viewer.display_name}</span>
+                    <span className="block font-mono text-[11px] text-muted-foreground">@{viewer.username}</span>
+                  </span>
+                </Link>
+              ) : (
+                <Link href="/login" onClick={() => setOpen(false)} className="flex items-center gap-3">
+                  <span className="grid size-12 place-items-center rounded-full bg-muted">
+                    <UserRound className="size-5" />
+                  </span>
+                  <span className="text-sm font-medium">Sign in to Make it shine</span>
+                </Link>
+              )}
+            </SheetHeader>
+            <div className="p-3">
+              <p className="eyebrow px-2.5 pb-2">All pages</p>
+              <Link
+                href="/explore"
+                onClick={() => setOpen(false)}
+                className="flex h-10 items-center gap-3 rounded-lg px-2.5 text-[13.5px] font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
+              >
+                <Sparkles className="size-[17px]" /> Explore
+              </Link>
+              <Link
+                href="/notifications"
+                onClick={() => setOpen(false)}
+                className="flex h-10 items-center gap-3 rounded-lg px-2.5 text-[13.5px] font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
+              >
+                <Bell className="size-[17px]" /> Notifications
+                {unread > 0 ? (
+                  <Badge className="ml-auto h-5 min-w-5 rounded-full bg-brand px-1.5 font-mono text-[10px] text-brand-foreground">
+                    {unread}
+                  </Badge>
+                ) : null}
+              </Link>
+              <Link
+                href={viewer ? `/profile/${viewer.username}` : "/login"}
+                onClick={() => setOpen(false)}
+                className="flex h-10 items-center gap-3 rounded-lg px-2.5 text-[13.5px] font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
+              >
+                <Settings className="size-[17px]" /> Profile & settings
+              </Link>
+              {isStaff ? (
+                <Link
+                  href="/admin"
+                  onClick={() => setOpen(false)}
+                  className="flex h-10 items-center gap-3 rounded-lg px-2.5 text-[13.5px] font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
+                >
+                  <Shield className="size-[17px]" /> Admin
+                </Link>
+              ) : null}
+              {viewer ? (
+                <div className="mt-2 border-t border-border pt-2">
+                  <SignOut />
+                </div>
+              ) : (
+                <div className="mt-3 grid grid-cols-2 gap-2 px-1">
+                  <Button asChild variant="outline" size="sm">
+                    <Link href="/login" onClick={() => setOpen(false)}>Sign in</Link>
+                  </Button>
+                  <Button asChild variant="brand" size="sm">
+                    <Link href="/register" onClick={() => setOpen(false)}>Join</Link>
+                  </Button>
+                </div>
+              )}
+            </div>
+            {isDemo ? (
+              <p className="mx-5 mt-2 rounded-lg bg-brand-soft p-3 text-[11px] leading-5 text-foreground/80">
+                Demo mode — every write is refused until Supabase keys are added.
+              </p>
+            ) : null}
+          </SheetContent>
+        </Sheet>
+      </nav>
+    </>
+  );
+}
