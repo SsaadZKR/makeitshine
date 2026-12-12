@@ -61,7 +61,7 @@ export function MonthlyCheckIn({
   const [pending, startTransition] = React.useTransition();
 
   React.useEffect(() => {
-    setOptimistic(new Set(checkedDays));
+    queueMicrotask(() => setOptimistic(new Set(checkedDays)));
   }, [checkedDays]);
 
   const start = toDateKey(challenge.starts_at);

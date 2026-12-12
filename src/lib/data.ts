@@ -10,6 +10,7 @@ import {
   demoCategories,
   demoChallenges,
   demoCheckIns,
+  demoDailyCheckIns,
   demoComments,
   demoDuoInvitations,
   demoLeaderboard,
@@ -39,6 +40,7 @@ import type {
   ChallengeFilters,
   ChallengeSuggestion,
   CheckIn,
+  DailyCheckIn,
   Comment,
   DuoInvitation,
   FeedFilters,
@@ -308,6 +310,27 @@ export const getCheckIns = cache(async (challengeId: string): Promise<CheckIn[]>
     ...row,
     day: String(row.day).slice(0, 10),
   }));
+});
+
+export const getDailyCheckIns = cache(async (seasonId: string): Promise<DailyCheckIn[]> => {
+  if (!isSupabaseConfigured) {
+    return demoDailyCheckIns.filter((row) => row.season_id === seasonId);
+  }
+  const viewer = await getViewer();
+  if (!viewer) return [];
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("daily_checkins")
+    .select("*")
+    .eq("user_id", viewer.id)
+    .eq("season_id", seasonId)
+    .order("day_number", { ascending: true });
+  // Schema may not be applied yet — show an empty tracker instead of crashing.
+  if (error) {
+    if (/daily_checkins|schema cache|does not exist/i.test(error.message)) return [];
+    fail("Could not load daily check-ins", error.message);
+  }
+  return (data ?? []) as DailyCheckIn[];
 });
 
 export const getParticipation = cache(async (challengeId: string): Promise<Participation | null> => {

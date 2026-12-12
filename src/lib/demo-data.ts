@@ -7,6 +7,7 @@ import type {
   Challenge,
   ChallengeSuggestion,
   CheckIn,
+  DailyCheckIn,
   Comment,
   DuoInvitation,
   LeaderboardEntry,
@@ -750,6 +751,35 @@ export const demoCheckIns: CheckIn[] = (() => {
       created_at: iso(new Date(y, m, d, 6 + (i % 2), 0, 0)),
     });
     i += 1;
+  }
+  return rows;
+})();
+
+/** Sample daily check-ins for the active season. Gaps are intentional. */
+export const demoDailyCheckIns: DailyCheckIn[] = (() => {
+  const pad = (n: number) => String(n).padStart(2, "0");
+  const start = new Date(rajabStart);
+  const end = new Date(Math.min(now.getTime(), rajabEnd.getTime()));
+  const rows: DailyCheckIn[] = [];
+  let dayNumber = 0;
+  for (let cursor = new Date(start); cursor <= end; cursor.setDate(cursor.getDate() + 1)) {
+    dayNumber += 1;
+    if (dayNumber % 4 === 3) continue;
+    const y = cursor.getFullYear();
+    const m = cursor.getMonth();
+    const d = cursor.getDate();
+    const created = new Date(y, m, d, 6 + (dayNumber % 2), 0, 0);
+    rows.push({
+      id: `daily-check-${dayNumber}`,
+      user_id: "profile-alex",
+      season_id: activeSeason.id,
+      day_number: dayNumber,
+      check_date: `${y}-${pad(m + 1)}-${pad(d)}`,
+      completed: true,
+      note: dayNumber === 1 ? "First day. Went to bed earlier." : null,
+      created_at: iso(created),
+      updated_at: iso(created),
+    });
   }
   return rows;
 })();

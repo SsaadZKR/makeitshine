@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   Bell,
+  CalendarDays,
   Compass,
   House,
   MessagesSquare,
@@ -22,6 +23,7 @@ import { cn } from "@/lib/utils";
 
 const icons = {
   house: House,
+  calendar: CalendarDays,
   compass: Compass,
   sparkles: Sparkles,
   "messages-square": MessagesSquare,

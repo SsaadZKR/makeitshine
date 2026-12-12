@@ -97,6 +97,13 @@ export default async function HomePage() {
                 </Button>
               </div>
 
+              <Link
+                href="/story"
+                className="mt-4 inline-flex items-center gap-1.5 text-[12px] font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
+              >
+                Or try the three-minute story <ArrowRight className="size-3.5" />
+              </Link>
+
               <dl className="mt-10 flex flex-wrap gap-x-10 gap-y-4">
                 {[
                   { label: "Members", value: pulse.members },

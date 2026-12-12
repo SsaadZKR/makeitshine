@@ -96,6 +96,19 @@ export interface CheckIn {
   created_at: string;
 }
 
+/** A day marked in the active season's daily check-in tracker. */
+export interface DailyCheckIn {
+  id: string;
+  user_id: string;
+  season_id: string;
+  day_number: number;
+  check_date: string;
+  completed: boolean;
+  note: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
 export interface Reflection {
   id: string;
   user_id: string;

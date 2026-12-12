@@ -24,6 +24,7 @@ still work and can be reviewed.
 What you can explore in demo mode:
 
 - **Today** (`/dashboard`) — current mission, season map, monthly day check-ins, dailies and progress.
+- **The story** (`/story`) — a three-minute branching introduction to the practice, with save/resume, backlog, skip, auto and three unlockable endings. Progress is stored on the device only.
 - **Challenges** (`/challenges`, `/challenges/[slug]`) — monthly, weekly, daily
   and standalone challenges with instructions, reflections and a duo invite.
 - **Community** (`/community`, `/community/[id]`) — feed, reactions, comments,

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   Bell,
+  CalendarDays,
   Compass,
   House,
   LogOut,
@@ -39,6 +40,7 @@ import type { ShellViewer } from "./sidebar";
 
 const icons = {
   house: House,
+  calendar: CalendarDays,
   compass: Compass,
   sparkles: Sparkles,
   "messages-square": MessagesSquare,
@@ -98,7 +100,7 @@ export function MobileNav({
 
       <nav
         aria-label="Primary"
-        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-border bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-6 border-t border-border bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
       >
         {mobileNavItems.map((item) => {
           const Icon = icons[item.icon];
