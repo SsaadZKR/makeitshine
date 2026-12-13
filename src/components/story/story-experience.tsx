@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, type RefObject } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -94,13 +95,13 @@ function StoryStage({ node }: { node: StoryNode }) {
       <div className="absolute inset-0 flex items-center justify-center pt-4">
         <div className="relative flex size-20 flex-col items-center justify-center rounded-full border border-white/25 bg-white/5 backdrop-blur-sm sm:size-24">
           <span className="font-heading text-3xl leading-none font-medium text-white/85 sm:text-4xl">M</span>
-          <span className="mt-1 font-mono text-[8px] uppercase tracking-[0.18em] text-white/60">Mira</span>
+          <span className="mt-1 font-mono text-[8px] uppercase tracking-[0.18em] text-white/85">Mira</span>
         </div>
       </div>
 
       <div className="absolute bottom-3 left-4 flex items-center gap-2 sm:bottom-4 sm:left-5">
         <span className="size-1.5 rounded-full bg-brand animate-soft-pulse" />
-        <span className="font-mono text-[9px] tracking-[0.14em] text-white/70 uppercase">
+        <span className="font-mono text-[9px] tracking-[0.14em] text-white/85 uppercase">
           {scene.label}
         </span>
       </div>
@@ -264,14 +265,22 @@ function ReaderDialog({
                 <p className="text-[13px]">Skip read text</p>
                 <p className="text-[11.5px] text-muted-foreground">Stops at choices and unseen lines.</p>
               </div>
-              <Switch checked={prefs.skip} onCheckedChange={(value) => updatePrefs({ skip: value })} />
+              <Switch
+                aria-label="Skip read text"
+                checked={prefs.skip}
+                onCheckedChange={(value) => updatePrefs({ skip: value })}
+              />
             </div>
             <div className="flex items-center justify-between gap-3">
               <div>
                 <p className="text-[13px]">Auto advance</p>
                 <p className="text-[11.5px] text-muted-foreground">Pauses at choices.</p>
               </div>
-              <Switch checked={prefs.auto} onCheckedChange={(value) => updatePrefs({ auto: value })} />
+              <Switch
+                aria-label="Auto advance"
+                checked={prefs.auto}
+                onCheckedChange={(value) => updatePrefs({ auto: value })}
+              />
             </div>
           </TabsContent>
         </Tabs>
@@ -344,7 +353,7 @@ function Cover({
             <span>{wordCount()} words</span>
             <span>Endings found {endingsFound}/3</span>
             {savedAt ? <span>Saved {new Date(savedAt).toLocaleDateString("en-GB")}</span> : null}
-            <span className="ml-auto hidden sm:inline">Space to advance · 1–3 to choose</span>
+            <span className="ml-auto">Space to advance · 1–3 to choose</span>
           </div>
         </div>
       </div>
@@ -357,12 +366,14 @@ function Cover({
 }
 
 function EndScreen({
+  focusRef,
   endingKey,
   endingsFound,
   onReplay,
   onCover,
   onReader,
 }: {
+  focusRef: RefObject<HTMLHeadingElement | null>;
   endingKey: EndingKey;
   endingsFound: number;
   onReplay: () => void;
@@ -379,7 +390,9 @@ function EndScreen({
           </p>
         </div>
         <div className="p-6 sm:p-10">
-          <h2 className="display-title text-[clamp(2rem,6vw,3.25rem)]">{ending.title}</h2>
+          <h2 ref={focusRef} tabIndex={-1} className="display-title text-[clamp(2rem,6vw,3.25rem)] outline-none">
+            {ending.title}
+          </h2>
           <p className="mt-5 max-w-xl text-[15px] leading-7 text-foreground/85">{ending.body}</p>
           <div className="mt-6 inline-flex items-center gap-2 rounded-full bg-muted px-3 py-1.5 text-[12px]">
             <Check className="size-3.5 text-success" /> {ending.takeaway}
@@ -418,9 +431,22 @@ export function StoryExperience() {
     useStoryEngine();
 
   const resolvedEnding = node?.type === "end" ? resolveEnding(session.flags) : null;
+  const lineRef = useRef<HTMLButtonElement>(null);
+  const choiceRef = useRef<HTMLButtonElement>(null);
+  const endRef = useRef<HTMLHeadingElement>(null);
+
+  // Keep keyboard focus on the new primary control when a node changes, and
+  // restore it when the reader dialog closes.
+  useEffect(() => {
+    if (screen !== "story" || readerOpen) return;
+    if (node?.type === "end") endRef.current?.focus({ preventScroll: true });
+    else if (node?.type === "line") lineRef.current?.focus({ preventScroll: true });
+    else if (node?.type === "choice") choiceRef.current?.focus({ preventScroll: true });
+  }, [screen, session.nodeId, readerOpen, node?.type]);
 
   return (
     <>
+      <h1 className="sr-only">The quiet minute</h1>
       {screen === "cover" ? (
         <Cover
           onBegin={actions.begin}
@@ -447,6 +473,7 @@ export function StoryExperience() {
           <div className="mt-5">
             {node?.type === "end" && resolvedEnding ? (
               <EndScreen
+                focusRef={endRef}
                 endingKey={resolvedEnding}
                 endingsFound={foundEndings.length}
                 onReplay={actions.restart}
@@ -468,6 +495,7 @@ export function StoryExperience() {
 
                   {node.type === "line" ? (
                     <button
+                      ref={lineRef}
                       type="button"
                       onClick={actions.advance}
                       className="mt-4 w-full flex-1 cursor-pointer text-left"
@@ -494,9 +522,10 @@ export function StoryExperience() {
                         {node.options.map((option, index) => (
                           <button
                             key={option.id}
+                            ref={index === 0 ? choiceRef : undefined}
                             type="button"
                             onClick={() => actions.choose(option)}
-                            className="group flex w-full animate-in fade-in-0 items-center gap-3 rounded-xl border border-border bg-background/60 px-4 py-3 text-left transition-colors duration-200 hover:border-brand-line hover:bg-brand-soft/60"
+                            className="group flex min-h-11 w-full animate-in fade-in-0 items-center gap-3 rounded-xl border border-border bg-background/60 px-4 py-3 text-left transition-colors duration-200 hover:border-brand-line hover:bg-brand-soft/60"
                             style={{ animationDelay: `${index * 70}ms` }}
                           >
                             <span className="grid size-6 shrink-0 place-items-center rounded-md bg-muted font-mono text-[10px] text-muted-foreground group-hover:bg-brand group-hover:text-brand-foreground">

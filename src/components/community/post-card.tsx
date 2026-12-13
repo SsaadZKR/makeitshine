@@ -39,7 +39,7 @@ export function PostCard({
   const total = post.reactions.support + post.reactions.helpful + post.reactions.inspired;
 
   return (
-    <article className="rounded-xl border border-border bg-card p-5">
+    <article className="surface p-5">
       <div className="flex items-start gap-3">
         <Link href={`/profile/${post.author.username}`} className="shrink-0">
           <UserAvatar name={post.author.display_name} src={post.author.avatar_url} size="sm" />
@@ -86,7 +86,7 @@ export function PostCard({
 
       <p
         className={cn(
-          "mt-4 whitespace-pre-line text-[13.5px] leading-6 text-foreground/90",
+          "prose-user mt-4 whitespace-pre-line text-[13.5px] leading-6 text-foreground/90",
           !detailed && "line-clamp-6"
         )}
       >

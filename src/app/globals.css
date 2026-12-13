@@ -49,6 +49,8 @@
   --color-subtle: var(--subtle);
   --color-success: var(--success);
   --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-line: var(--warning-line);
 
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
@@ -97,9 +99,11 @@
   --brand-foreground: #171817;
   --brand-soft: #eef8e0;
   --brand-line: #cfe9ad;
-  --subtle: #858585;
+  --subtle: #6b6b65;
   --success: #2f7d32;
   --warning: #a65a08;
+  --warning-soft: #fff8eb;
+  --warning-line: #f3d6a8;
 }
 
 .dark {
@@ -142,6 +146,8 @@
   --subtle: #8e8e88;
   --success: #7ed384;
   --warning: #f0b26a;
+  --warning-soft: #33261a;
+  --warning-line: #6b4a24;
 }
 
 @layer base {
@@ -228,6 +234,37 @@
     @apply rounded-xl border border-border bg-card;
   }
 
+  /* Compositor-only card lift: transform + opacity of a pre-painted shadow. */
+  .surface-lift {
+    position: relative;
+    transition:
+      transform 200ms ease-out,
+      border-color 200ms ease-out;
+  }
+  .surface-lift::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: 0 12px 30px -18px rgba(23, 24, 23, 0.25);
+    opacity: 0;
+    transition: opacity 200ms ease-out;
+    pointer-events: none;
+  }
+  .surface-lift:hover {
+    transform: translateY(-2px);
+  }
+  .surface-lift:hover::after {
+    opacity: 1;
+  }
+
+  .pressable {
+    transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .pressable:active:not(:disabled) {
+    transform: scale(0.96);
+  }
+
   .hairline {
     @apply border-t border-border;
   }
@@ -250,6 +287,12 @@
   }
   .prose-editorial strong {
     @apply font-medium text-foreground;
+  }
+
+  /* User-generated text: never let a pasted URL force horizontal scroll. */
+  .prose-user {
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
 
   .no-scrollbar {
@@ -299,6 +342,15 @@
   }
 }
 
+@keyframes fade-in-only {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 .animate-fade-up {
   animation: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -312,6 +364,18 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee {
     animation: none;
+  }
+  /* Tier 2: keep a short opacity fade so content doesn't teleport in. */
+  .animate-fade-up {
+    animation: fade-in-only 150ms ease-out both !important;
+    animation-delay: 0ms !important;
+  }
+  /* Tier 1: drop large-position movement, keep colour/opacity feedback. */
+  .surface-lift:hover {
+    transform: none;
+  }
+  .pressable:active:not(:disabled) {
+    transform: none;
   }
 }
 

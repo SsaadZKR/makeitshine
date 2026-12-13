@@ -110,6 +110,24 @@ export const categorySchema = z.object({
   description: z.string().max(200).optional().or(z.literal("")),
 });
 
+const timeKey = z
+  .string()
+  .regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Use a 24-hour time like 09:30.");
+
+export const timeBlockSchema = z
+  .object({
+    id: z.string().uuid().optional(),
+    block_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Choose a valid date."),
+    start_time: timeKey,
+    end_time: timeKey,
+    title: z.string().min(2, "Name the block.").max(120),
+    note: z.string().max(280, "Keep the note under 280 characters.").optional().or(z.literal("")),
+  })
+  .refine((data) => data.end_time > data.start_time, {
+    message: "The end time must be after the start time.",
+    path: ["end_time"],
+  });
+
 export function firstError(error: z.ZodError) {
   return error.issues[0]?.message ?? "Please check the form and try again.";
 }

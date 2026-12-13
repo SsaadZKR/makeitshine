@@ -43,7 +43,7 @@ export function ChallengeFilterBar({
           defaultValue={defaultQuery}
           placeholder="Search by title or description…"
           aria-label="Search challenges"
-          className="h-10 w-full rounded-lg border border-border bg-card pr-20 pl-9 text-[13px] outline-none focus:border-foreground/30"
+          className="h-10 w-full rounded-lg border border-border bg-card pr-20 pl-9 text-[13px] outline-none focus:border-foreground/30 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         />
         <Button type="submit" size="xs" variant="secondary" className="absolute top-1/2 right-1.5 -translate-y-1/2">
           Search
@@ -54,7 +54,7 @@ export function ChallengeFilterBar({
           aria-label="Filter by category"
           value={searchParams.get("category") ?? ""}
           onChange={(event) => update("category", event.target.value || null)}
-          className="h-10 flex-1 rounded-lg border border-border bg-card px-3 text-[12.5px] outline-none focus:border-foreground/30 sm:w-[180px] sm:flex-none"
+          className="h-10 flex-1 rounded-lg border border-border bg-card px-3 text-[12.5px] outline-none focus:border-foreground/30 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:w-[180px] sm:flex-none"
         >
           <option value="">All categories</option>
           {categories.map((category) => (

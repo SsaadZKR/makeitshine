@@ -28,7 +28,7 @@ export default async function SettingsPage() {
       />
 
       {viewer.isDemo ? (
-        <div className="flex gap-3 rounded-xl border border-amber-300/60 bg-amber-50/80 p-4 text-[12.5px] leading-6 text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
+        <div className="flex gap-3 rounded-xl border border-warning-line bg-warning-soft p-4 text-[12.5px] leading-6 text-warning dark:border-warning/40 dark:bg-warning-soft0/10 dark:text-warning">
           <Lock className="mt-1 size-4 shrink-0" />
           <p>
             Demo mode — you can look around the form, but nothing is saved. Add Supabase keys to
@@ -37,11 +37,11 @@ export default async function SettingsPage() {
         </div>
       ) : null}
 
-      <section className="rounded-xl border border-border bg-card p-5 sm:p-6">
+      <section className="surface p-5 sm:p-6">
         <ProfileForm profile={viewer.profile} />
       </section>
 
-      <section className="rounded-xl border border-border bg-card p-5">
+      <section className="surface p-5">
         <p className="eyebrow">Account</p>
         <dl className="mt-4 grid gap-4 sm:grid-cols-2">
           <div>

@@ -15,6 +15,7 @@ import {
 } from "@/lib/data";
 import { formatDateRange, pluralize } from "@/lib/utils";
 import type { ChallengeKind } from "@/lib/types";
+import { filterChipClass } from "@/components/filter-chip";
 
 export const dynamic = "force-dynamic";
 
@@ -95,7 +96,7 @@ export default async function ChallengesPage({
 
       {season ? (
         <section className="overflow-hidden rounded-xl border border-border bg-card">
-          <div className="grid gap-0 sm:grid-cols-[1.4fr_1fr]">
+          <div className="grid gap-0 lg:grid-cols-[1.4fr_1fr]">
             <div className="p-5 sm:p-6">
               <div className="flex items-center gap-2">
                 <span className="size-1.5 rounded-full bg-brand" />
@@ -140,11 +141,7 @@ export default async function ChallengesPage({
               <Link
                 key={tab.value}
                 href={hrefFor(tab.value)}
-                className={`inline-flex h-8 shrink-0 items-center rounded-full border px-3.5 text-[12px] font-medium transition-colors ${
-                  active
-                    ? "border-foreground bg-foreground text-background"
-                    : "border-border bg-card text-muted-foreground hover:border-foreground/25 hover:text-foreground"
-                }`}
+                className={filterChipClass(active)}
               >
                 {tab.label}
               </Link>

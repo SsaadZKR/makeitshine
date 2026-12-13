@@ -24,7 +24,7 @@ export function ChallengeCard({
     <Link
       href={`/challenges/${challenge.slug}`}
       className={cn(
-        "group relative flex flex-col rounded-xl border border-border bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-foreground/20 hover:shadow-[0_12px_30px_-18px_rgba(23,24,23,0.25)]",
+        "group relative flex flex-col surface surface-lift p-5 hover:border-foreground/20",
         completed && "bg-card/60",
         className
       )}

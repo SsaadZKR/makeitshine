@@ -19,8 +19,10 @@ import type {
   Report,
   Season,
   ThemeProposal,
+  TimeBlock,
   UserAchievement,
 } from "@/lib/types";
+import { todayKey } from "@/lib/utils";
 
 /**
  * Curated fallback content used only when Supabase env vars are absent.
@@ -783,6 +785,53 @@ export const demoDailyCheckIns: DailyCheckIn[] = (() => {
   }
   return rows;
 })();
+
+export const demoTimeBlocks: TimeBlock[] = [
+  {
+    id: "time-fajr",
+    user_id: "profile-alex",
+    block_date: todayKey(),
+    start_time: "05:00",
+    end_time: "05:30",
+    title: "Fajr and a quiet minute",
+    note: "Phone stays in the other room.",
+    created_at: iso(new Date()),
+    updated_at: iso(new Date()),
+  },
+  {
+    id: "time-focus",
+    user_id: "profile-alex",
+    block_date: todayKey(),
+    start_time: "09:00",
+    end_time: "11:00",
+    title: "Focus block",
+    note: "One thing only.",
+    created_at: iso(new Date()),
+    updated_at: iso(new Date()),
+  },
+  {
+    id: "time-walk",
+    user_id: "profile-alex",
+    block_date: todayKey(),
+    start_time: "13:00",
+    end_time: "13:30",
+    title: "Walk after lunch",
+    note: null,
+    created_at: iso(new Date()),
+    updated_at: iso(new Date()),
+  },
+  {
+    id: "time-reflect",
+    user_id: "profile-alex",
+    block_date: todayKey(),
+    start_time: "21:00",
+    end_time: "21:20",
+    title: "Evening reflection",
+    note: "Three lines before bed.",
+    created_at: iso(new Date()),
+    updated_at: iso(new Date()),
+  },
+];
 
 export const demoReflections: Reflection[] = [
   {

@@ -43,7 +43,7 @@ export function SectionHeading({
   return (
     <div className={cn("flex items-end justify-between gap-4", className)}>
       <div>
-        <h2 className="font-heading text-[18px] font-medium tracking-[-0.02em]">{title}</h2>
+        <h2 className="section-title">{title}</h2>
         {description ? <p className="mt-1 text-[12.5px] text-muted-foreground">{description}</p> : null}
       </div>
       {action}

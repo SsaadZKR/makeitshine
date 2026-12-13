@@ -25,7 +25,6 @@ import { StatCard } from "@/components/stat-card";
 import { UserAvatar } from "@/components/user-avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Progress } from "@/components/ui/progress";
 import {
   getActiveSeason,
   getChallenges,
@@ -301,7 +300,7 @@ export default async function DashboardPage() {
             />
             <div className="mt-4 space-y-3">
               {feed.map((post) => (
-                <article key={post.id} className="rounded-xl border border-border bg-card p-4">
+                <article key={post.id} className="surface p-4">
                   <div className="flex items-center gap-2.5">
                     <UserAvatar name={post.author.display_name} src={post.author.avatar_url} size="sm" />
                     <div className="min-w-0">
@@ -318,7 +317,7 @@ export default async function DashboardPage() {
                       Read
                     </Link>
                   </div>
-                  <p className="mt-3 line-clamp-3 text-[13px] leading-6 text-foreground/85">{post.body}</p>
+                  <p className="prose-user mt-3 line-clamp-3 text-[13px] leading-6 text-foreground/85">{post.body}</p>
                   <p className="mt-2 flex items-center gap-3 font-mono text-[9.5px] text-muted-foreground">
                     <span className="flex items-center gap-1">
                       <MessagesSquare className="size-3" /> {post.comment_count}
@@ -338,7 +337,7 @@ export default async function DashboardPage() {
 
         <div className="space-y-4">
           {/* Reflection */}
-          <section className="rounded-xl border border-border bg-card p-5">
+          <section className="surface p-5">
             <div className="flex items-center justify-between">
               <p className="eyebrow">Reflection</p>
               {latestReflection ? (
@@ -382,7 +381,7 @@ export default async function DashboardPage() {
           </section>
 
           {/* Achievements */}
-          <section className="rounded-xl border border-border bg-card p-5">
+          <section className="surface p-5">
             <div className="flex items-center justify-between">
               <p className="eyebrow">Achievements</p>
               <span className="font-mono text-[9.5px] text-muted-foreground">{achievements.length} earned</span>
@@ -414,7 +413,7 @@ export default async function DashboardPage() {
           </section>
 
           {/* Saved */}
-          <section className="rounded-xl border border-border bg-card p-5">
+          <section className="surface p-5">
             <div className="flex items-center justify-between">
               <p className="eyebrow">Saved for later</p>
               <Bookmark className="size-3.5 text-muted-foreground" />

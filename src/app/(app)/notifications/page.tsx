@@ -138,7 +138,7 @@ export default async function NotificationsPage() {
           </div>
 
           <div className="space-y-5">
-            <section className="rounded-xl border border-border bg-card p-5">
+            <section className="surface p-5">
               <SectionHeading title="Duo invitations" description="Someone wants to do a mission alongside you." />
               <div className="mt-4 space-y-3">
                 {invitations.map((invitation) => (
@@ -204,7 +204,7 @@ export default async function NotificationsPage() {
               ) : null}
             </section>
 
-            <section className="rounded-xl border border-border bg-card p-5">
+            <section className="surface p-5">
               <p className="eyebrow">Announcements</p>
               <div className="mt-4 space-y-4">
                 {announcements.slice(0, 4).map((announcement) => (

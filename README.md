@@ -23,7 +23,9 @@ still work and can be reviewed.
 
 What you can explore in demo mode:
 
-- **Today** (`/dashboard`) — current mission, season map, monthly day check-ins, dailies and progress.
+- **Today** (`/dashboard`) — current mission, season map, dailies and progress.
+- **Daily check-in** (`/tracker`) — a 30-day grid for the active season: tick each day you did the practice, add a note, and see the month fill in.
+- **Daily time** (`/time`) — a simple day planner: add, edit and remove time blocks for any date, with notes and a total planned time.
 - **The story** (`/story`) — a three-minute branching introduction to the practice, with save/resume, backlog, skip, auto and three unlockable endings. Progress is stored on the device only.
 - **Challenges** (`/challenges`, `/challenges/[slug]`) — monthly, weekly, daily
   and standalone challenges with instructions, reflections and a duo invite.
@@ -46,6 +48,11 @@ What you can explore in demo mode:
    - **Supabase CLI:** `supabase db push` (or `supabase db reset`, which also
      applies `seed.sql`). The individual files live in `supabase/migrations/`.
 
+   If you already ran setup before the check-in tables were added, paste
+   `supabase/apply-check-ins.sql` into the SQL editor once. It adds both
+   `check_ins` and `daily_checkins` without touching your existing content. For the day planner, also paste
+   `supabase/add-daily-time-blocks.sql` once.
+
 2. Copy the environment template and fill in your project values:
 
    ```bash
@@ -54,11 +61,15 @@ What you can explore in demo mode:
 
    - `NEXT_PUBLIC_SUPABASE_URL`
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-   - `NEXT_PUBLIC_SITE_URL` (used for email confirmation links)
+   - `NEXT_PUBLIC_SITE_URL` (used for auth callback links such as password resets)
    - `SUPABASE_SERVICE_ROLE_KEY` is optional — only trusted server-only admin
      scripts use it.
 
-   In Supabase, go to **Authentication → URL Configuration** and add
+   In Supabase, go to **Authentication → Providers → Email** and switch off
+   **Confirm email**, then save. New members are signed in immediately after
+   registering — no inbox step.
+
+   Under **Authentication → URL Configuration**, add
    `http://localhost:3000/auth/callback` to **Redirect URLs** (plus your deployed
    origin later, e.g. `https://your-app.vercel.app/auth/callback`).
 

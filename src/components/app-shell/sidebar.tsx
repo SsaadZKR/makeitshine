@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import {
   Bell,
   CalendarDays,
+  Clock,
   Compass,
   House,
   MessagesSquare,
@@ -24,6 +25,7 @@ import { cn } from "@/lib/utils";
 const icons = {
   house: House,
   calendar: CalendarDays,
+  clock: Clock,
   compass: Compass,
   sparkles: Sparkles,
   "messages-square": MessagesSquare,
@@ -73,7 +75,7 @@ export function Sidebar({
                 >
                   <Icon
                     className={cn(
-                      "size-[17px] transition-colors",
+                      "size-[18px] transition-colors",
                       active ? "text-foreground" : "text-muted-foreground group-hover:text-foreground"
                     )}
                     strokeWidth={1.8}
@@ -96,7 +98,7 @@ export function Sidebar({
                 pathname.startsWith("/notifications") && "bg-sidebar-accent text-foreground"
               )}
             >
-              <Bell className="size-[17px]" strokeWidth={1.8} />
+              <Bell className="size-[18px]" strokeWidth={1.8} />
               Notifications
               {unread > 0 ? (
                 <Badge className="ml-auto h-5 min-w-5 rounded-full bg-brand px-1.5 font-mono text-[10px] text-brand-foreground">
@@ -113,7 +115,7 @@ export function Sidebar({
                 pathname.startsWith("/profile") && "bg-sidebar-accent text-foreground"
               )}
             >
-              <Settings className="size-[17px]" strokeWidth={1.8} />
+              <Settings className="size-[18px]" strokeWidth={1.8} />
               Profile & settings
             </Link>
           </li>
@@ -126,7 +128,7 @@ export function Sidebar({
                   pathname.startsWith("/admin") && "bg-sidebar-accent text-foreground"
                 )}
               >
-                <Shield className="size-[17px]" strokeWidth={1.8} />
+                <Shield className="size-[18px]" strokeWidth={1.8} />
                 Admin
               </Link>
             </li>
@@ -138,7 +140,7 @@ export function Sidebar({
         {week ? (
           <Link
             href={week.href}
-            className="block rounded-xl border border-border bg-card p-3.5 transition-colors hover:border-foreground/20"
+            className="block surface p-3.5 transition-colors hover:border-foreground/20"
           >
             <div className="flex items-center justify-between">
               <span className="eyebrow">This week</span>
@@ -157,7 +159,7 @@ export function Sidebar({
           </Link>
         ) : null}
 
-        <div className="mt-3 flex items-center justify-between rounded-xl border border-border bg-card p-2">
+        <div className="mt-3 flex items-center justify-between surface p-2">
           {viewer ? (
             <Link href={`/profile/${viewer.username}`} className="flex min-w-0 items-center gap-2.5 pl-1">
               <UserAvatar name={viewer.display_name} src={viewer.avatar_url} size="sm" />

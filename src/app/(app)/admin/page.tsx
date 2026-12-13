@@ -140,7 +140,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           </section>
 
           <section className="grid gap-4 lg:grid-cols-[1.5fr_1fr]">
-            <div className="rounded-xl border border-border bg-card p-5">
+            <div className="surface p-5">
               <SectionHeading title="Completion activity" description="Last eight weeks." />
               <div className="mt-6 flex h-40 items-end gap-2">
                 {stats.activity.map((bucket) => {
@@ -161,7 +161,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
               </div>
             </div>
 
-            <div className="rounded-xl border border-border bg-card p-5">
+            <div className="surface p-5">
               <SectionHeading title="Needs attention" description="Small list, worth a look." />
               <div className="mt-4 space-y-3">
                 <Link href="/admin?tab=reports" className="flex items-center justify-between rounded-lg border border-border p-3 text-[12.5px] hover:border-foreground/25">
@@ -184,7 +184,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
 
       {tab === "content" ? (
         <div className="space-y-6">
-          <section className="rounded-xl border border-border bg-card p-5">
+          <section className="surface p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <SectionHeading title="Seasons" description="The monthly arc and its weeks." />
               <SeasonDialog />
@@ -207,7 +207,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
             </div>
           </section>
 
-          <section className="rounded-xl border border-border bg-card p-5">
+          <section className="surface p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <SectionHeading title="Challenges" description={`${challenges.length} in the library.`} />
               <ChallengeDialog seasons={seasons} categories={categories} />
@@ -261,7 +261,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
             </div>
           </section>
 
-          <section className="rounded-xl border border-border bg-card p-5">
+          <section className="surface p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <SectionHeading title="Categories" description="Used to organise the library." />
               <CategoryDialog />
@@ -278,7 +278,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       ) : null}
 
       {tab === "reports" ? (
-        <section className="rounded-xl border border-border bg-card p-5">
+        <section className="surface p-5">
           <SectionHeading title="Reports" description="Human review only. No automated takedowns." />
           <div className="mt-4 space-y-3">
             {reports.map((report) => (
@@ -341,7 +341,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       ) : null}
 
       {tab === "themes" ? (
-        <section className="rounded-xl border border-border bg-card p-5">
+        <section className="surface p-5">
           <SectionHeading title="Theme proposals" description="Move ideas from open to shortlisted to selected." />
           <div className="mt-4 space-y-3">
             {proposals.map((proposal) => (
@@ -373,7 +373,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       ) : null}
 
       {tab === "ideas" ? (
-        <section className="rounded-xl border border-border bg-card p-5">
+        <section className="surface p-5">
           <SectionHeading title="Challenge suggestions" description="Ideas sent in by members." />
           <div className="mt-4 space-y-3">
             {suggestions.map((suggestion) => (
@@ -405,7 +405,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       ) : null}
 
       {tab === "members" ? (
-        <section className="rounded-xl border border-border bg-card p-5">
+        <section className="surface p-5">
           <SectionHeading title="Members" description={`${profiles.length} profiles. Roles change what people can do.`} />
           <div className="mt-4 overflow-x-auto">
             <table className="w-full min-w-[560px] text-left text-[12px]">
@@ -452,7 +452,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       ) : null}
 
       {tab === "announcements" ? (
-        <section className="rounded-xl border border-border bg-card p-5">
+        <section className="surface p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <SectionHeading title="Announcements" description="Short notes members see in the app." />
             <AnnouncementDialog />

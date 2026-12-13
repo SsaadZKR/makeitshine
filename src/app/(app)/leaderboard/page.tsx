@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { getLeaderboard } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import type { LeaderboardKind } from "@/lib/types";
+import { filterChipClass } from "@/components/filter-chip";
 
 export const dynamic = "force-dynamic";
 
@@ -49,12 +50,7 @@ export default async function LeaderboardPage({
           <Link
             key={item.kind}
             href={`/leaderboard?board=${item.kind}`}
-            className={cn(
-              "inline-flex h-9 shrink-0 items-center rounded-full border px-4 text-[12.5px] font-medium transition-colors",
-              board === item.kind
-                ? "border-foreground bg-foreground text-background"
-                : "border-border bg-card text-muted-foreground hover:border-foreground/25 hover:text-foreground"
-            )}
+            className={filterChipClass(board === item.kind)}
           >
             {item.label}
           </Link>

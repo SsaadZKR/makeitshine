@@ -197,7 +197,7 @@ export function DailyCheckInTracker({
       </section>
 
       <div className="grid gap-6 xl:grid-cols-[1.6fr_1fr]">
-        <section className="rounded-xl border border-border bg-card p-5 sm:p-7">
+        <section className="surface p-5 sm:p-7">
           <div className="flex items-center justify-between gap-3">
             <div>
               <p className="eyebrow">Season map</p>
@@ -241,7 +241,7 @@ export function DailyCheckInTracker({
                   aria-label={`Day ${dayNumber}${checked ? ", checked" : ""}`}
                   aria-pressed={checked}
                   className={cn(
-                    "relative grid aspect-square place-items-center rounded-md border text-[11px] font-medium transition-colors",
+                    "pressable relative grid aspect-square min-h-11 place-items-center rounded-md border text-[11px] font-medium transition-[transform,background-color,border-color,color,opacity] duration-150",
                     future && "cursor-default border-transparent bg-transparent text-muted-foreground/35",
                     !future && !checked && "border-border bg-background hover:border-foreground/30 hover:bg-muted",
                     !future && checked && "border-transparent bg-brand text-brand-foreground",
@@ -263,7 +263,7 @@ export function DailyCheckInTracker({
 
         <div className="space-y-4">
           {todayInSeason ? (
-            <section className="rounded-xl border border-border bg-card p-5">
+            <section className="surface p-5">
               <div className="flex items-center gap-2">
                 <BookOpen className="size-3.5 text-muted-foreground" />
                 <p className="eyebrow">A note for today</p>

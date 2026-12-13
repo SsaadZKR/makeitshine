@@ -163,7 +163,7 @@ export default async function ChallengeDetailPage({ params }: { params: Promise<
 
       <div className="grid gap-6 xl:grid-cols-[1.65fr_1fr]">
         <div className="space-y-6">
-          <section className="rounded-xl border border-border bg-card p-6 sm:p-7">
+          <section className="surface p-6 sm:p-7">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <p className="eyebrow">The mission</p>
@@ -177,7 +177,7 @@ export default async function ChallengeDetailPage({ params }: { params: Promise<
             </div>
             <div className="prose-editorial mt-5 text-[14px] leading-7">
               {paragraphs.map((paragraph, index) => (
-                <p key={index} className="whitespace-pre-line">
+                <p key={index} className="prose-user whitespace-pre-line">
                   {paragraph}
                 </p>
               ))}
@@ -208,7 +208,7 @@ export default async function ChallengeDetailPage({ params }: { params: Promise<
           ) : null}
 
           {challenge.kind === "weekly" && missions.length ? (
-            <section className="rounded-xl border border-border bg-card p-5 sm:p-6">
+            <section className="surface p-5 sm:p-6">
               <p className="eyebrow">Season map</p>
               <h2 className="mt-1.5 font-heading text-[18px] font-medium">Four weeks, one direction</h2>
               <ol className="mt-4 grid gap-2 sm:grid-cols-2">
@@ -236,7 +236,7 @@ export default async function ChallengeDetailPage({ params }: { params: Promise<
             </section>
           ) : null}
 
-          <section id="reflection" className="scroll-mt-20 rounded-xl border border-border bg-card p-6 sm:p-7">
+          <section id="reflection" className="scroll-mt-20 surface p-6 sm:p-7">
             <div className="flex items-center gap-2">
               <PenLine className="size-4 text-muted-foreground" />
               <p className="eyebrow">Reflection</p>
@@ -270,7 +270,7 @@ export default async function ChallengeDetailPage({ params }: { params: Promise<
               <p className="eyebrow">Shared by the community</p>
               <div className="mt-3 space-y-3">
                 {publicReflections.map((reflection) => (
-                  <article key={reflection.id} className="rounded-xl border border-border bg-card p-5">
+                  <article key={reflection.id} className="surface p-5">
                     <div className="flex items-center gap-2.5">
                       <UserAvatar
                         name={reflection.author?.display_name ?? "Member"}
@@ -299,7 +299,7 @@ export default async function ChallengeDetailPage({ params }: { params: Promise<
 
         <div className="space-y-5">
           {viewer ? (
-            <section className="rounded-xl border border-border bg-card p-5">
+            <section className="surface p-5">
               <Composer
                 viewer={viewer}
                 challengeId={challenge.id}
@@ -331,7 +331,7 @@ export default async function ChallengeDetailPage({ params }: { params: Promise<
             />
           )}
 
-          <section className="rounded-xl border border-border bg-card p-5">
+          <section className="surface p-5">
             <div className="flex items-center gap-2">
               <Users className="size-4 text-muted-foreground" />
               <p className="eyebrow">Do it with someone</p>

@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import {
   Bell,
   CalendarDays,
+  Clock,
   Compass,
   House,
   LogOut,
@@ -62,7 +63,7 @@ function SignOut() {
       }
       className="flex h-10 w-full items-center gap-3 rounded-lg px-2.5 text-left text-[13.5px] font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:opacity-50"
     >
-      <LogOut className="size-[17px]" strokeWidth={1.8} />
+      <LogOut className="size-[18px]" strokeWidth={1.8} />
       {pending ? "Signing out…" : "Sign out"}
     </button>
   );
@@ -80,6 +81,10 @@ export function MobileNav({
   const pathname = usePathname();
   const [open, setOpen] = React.useState(false);
   const isStaff = viewer?.role === "admin" || viewer?.role === "moderator";
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const moreActive = ["/explore", "/time", "/notifications", "/admin", viewer ? `/profile/${viewer.username}` : "/login"].some(
+    isActive
+  );
 
   return (
     <>
@@ -114,8 +119,8 @@ export function MobileNav({
                 active && "text-foreground"
               )}
             >
-              <Icon className="size-[19px]" strokeWidth={active ? 2.2 : 1.8} />
-              {item.label}
+              <Icon className="size-[18px]" strokeWidth={active ? 2.2 : 1.8} />
+              <span className="max-w-full truncate">{item.label}</span>
               <span className={cn("h-0.5 w-4 rounded-full", active ? "bg-brand" : "bg-transparent")} />
             </Link>
           );
@@ -124,14 +129,17 @@ export function MobileNav({
           <SheetTrigger asChild>
             <button
               type="button"
-              className="flex min-h-14 flex-col items-center justify-center gap-1 text-[10px] font-medium text-muted-foreground"
+              className={cn(
+                "flex min-h-14 flex-col items-center justify-center gap-1 text-[10px] font-medium text-muted-foreground",
+                moreActive && "text-foreground"
+              )}
             >
-              <MoreHorizontal className="size-[19px]" strokeWidth={1.8} />
+              <MoreHorizontal className="size-[18px]" strokeWidth={moreActive ? 2.2 : 1.8} />
               More
-              <span className="h-0.5 w-4 rounded-full bg-transparent" />
+              <span className={cn("h-0.5 w-4 rounded-full", moreActive ? "bg-brand" : "bg-transparent")} />
             </button>
           </SheetTrigger>
-          <SheetContent side="right" className="w-[300px] p-0">
+          <SheetContent side="right" className="w-[min(300px,calc(100vw-2rem))] p-0">
             <SheetHeader className="border-b border-border p-5 text-left">
               <SheetTitle className="sr-only">More navigation</SheetTitle>
               <SheetDescription className="sr-only">All pages and account options</SheetDescription>
@@ -161,16 +169,23 @@ export function MobileNav({
               <Link
                 href="/explore"
                 onClick={() => setOpen(false)}
-                className="flex h-10 items-center gap-3 rounded-lg px-2.5 text-[13.5px] font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
+                className={cn("flex h-11 items-center gap-3 rounded-lg px-2.5 text-[13.5px] font-medium text-muted-foreground hover:bg-muted hover:text-foreground", isActive("/explore") && "bg-sidebar-accent text-foreground")}
               >
-                <Sparkles className="size-[17px]" /> Explore
+                <Sparkles className="size-[18px]" /> Explore
+              </Link>
+              <Link
+                href="/time"
+                onClick={() => setOpen(false)}
+                className={cn("flex h-11 items-center gap-3 rounded-lg px-2.5 text-[13.5px] font-medium text-muted-foreground hover:bg-muted hover:text-foreground", isActive("/time") && "bg-sidebar-accent text-foreground")}
+              >
+                <Clock className="size-[18px]" /> Daily time
               </Link>
               <Link
                 href="/notifications"
                 onClick={() => setOpen(false)}
-                className="flex h-10 items-center gap-3 rounded-lg px-2.5 text-[13.5px] font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
+                className={cn("flex h-11 items-center gap-3 rounded-lg px-2.5 text-[13.5px] font-medium text-muted-foreground hover:bg-muted hover:text-foreground", isActive("/notifications") && "bg-sidebar-accent text-foreground")}
               >
-                <Bell className="size-[17px]" /> Notifications
+                <Bell className="size-[18px]" /> Notifications
                 {unread > 0 ? (
                   <Badge className="ml-auto h-5 min-w-5 rounded-full bg-brand px-1.5 font-mono text-[10px] text-brand-foreground">
                     {unread}
@@ -180,17 +195,17 @@ export function MobileNav({
               <Link
                 href={viewer ? `/profile/${viewer.username}` : "/login"}
                 onClick={() => setOpen(false)}
-                className="flex h-10 items-center gap-3 rounded-lg px-2.5 text-[13.5px] font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
+                className={cn("flex h-11 items-center gap-3 rounded-lg px-2.5 text-[13.5px] font-medium text-muted-foreground hover:bg-muted hover:text-foreground", isActive(viewer ? `/profile/${viewer.username}` : "/login") && "bg-sidebar-accent text-foreground")}
               >
-                <Settings className="size-[17px]" /> Profile & settings
+                <Settings className="size-[18px]" /> Profile & settings
               </Link>
               {isStaff ? (
                 <Link
                   href="/admin"
                   onClick={() => setOpen(false)}
-                  className="flex h-10 items-center gap-3 rounded-lg px-2.5 text-[13.5px] font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
+                  className={cn("flex h-11 items-center gap-3 rounded-lg px-2.5 text-[13.5px] font-medium text-muted-foreground hover:bg-muted hover:text-foreground", isActive("/admin") && "bg-sidebar-accent text-foreground")}
                 >
-                  <Shield className="size-[17px]" /> Admin
+                  <Shield className="size-[18px]" /> Admin
                 </Link>
               ) : null}
               {viewer ? (

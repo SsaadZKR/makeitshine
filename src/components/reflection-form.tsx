@@ -103,12 +103,12 @@ export function ReflectionForm({
       </div>
 
       {state?.error ? (
-        <p className="flex items-start gap-2 rounded-lg border border-destructive/20 bg-destructive/5 p-3 text-[12.5px] leading-5 text-destructive">
+        <p role="alert" className="flex items-start gap-2 rounded-lg border border-destructive/20 bg-destructive/5 p-3 text-[12.5px] leading-5 text-destructive">
           <AlertCircle className="mt-0.5 size-4 shrink-0" /> {state.error}
         </p>
       ) : null}
       {state?.message ? (
-        <p className="flex items-start gap-2 rounded-lg border border-success/25 bg-success/5 p-3 text-[12.5px] leading-5 text-success">
+        <p role="status" className="flex items-start gap-2 rounded-lg border border-success/25 bg-success/5 p-3 text-[12.5px] leading-5 text-success">
           <CheckCircle2 className="mt-0.5 size-4 shrink-0" /> {state.message}
         </p>
       ) : null}

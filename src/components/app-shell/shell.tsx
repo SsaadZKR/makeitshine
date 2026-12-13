@@ -46,7 +46,7 @@ export function Shell({
         </form>
         <div className="flex items-center gap-2">
           {isDemo ? (
-            <Badge variant="outline" className="h-6 border-amber-300/60 bg-amber-50 font-mono text-[10px] tracking-wide text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300">
+            <Badge variant="outline" className="h-6 border-warning-line bg-warning-soft font-mono text-[10px] tracking-wide text-warning dark:border-warning/40 dark:bg-warning-soft0/10 dark:text-warning">
               DEMO MODE
             </Badge>
           ) : null}
@@ -65,9 +65,9 @@ export function Shell({
       </header>
 
       {isDemo ? (
-        <div className="border-b border-amber-200/70 bg-amber-50/80 px-5 py-2 text-[12px] leading-5 text-amber-900 dark:border-amber-500/20 dark:bg-amber-500/10 dark:text-amber-200">
+        <div className="border-b border-warning-line bg-warning-soft px-5 py-2 text-[12px] leading-5 text-warning dark:border-warning/30 dark:bg-warning-soft0/10 dark:text-warning">
           <span className="font-mono text-[10px] font-semibold tracking-[0.14em] uppercase">Demo</span>
-          <span className="mx-2 text-amber-400">/</span>
+          <span className="mx-2 text-warning/60">/</span>
           Sample content is read-only. Add Supabase keys to keep accounts, posts and progress.
         </div>
       ) : null}

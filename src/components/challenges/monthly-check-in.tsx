@@ -201,7 +201,7 @@ export function MonthlyCheckIn({
                     aria-pressed={checked}
                     aria-label={`${formatDate(day, { weekday: "long", day: "numeric", month: "long" })}${checked ? ", checked" : ""}`}
                     className={cn(
-                      "relative grid aspect-square place-items-center rounded-md border text-[11px] font-medium transition-colors",
+                      "relative grid aspect-square min-h-11 place-items-center rounded-md border text-[11px] font-medium transition-colors",
                       future && "cursor-default border-transparent bg-transparent text-muted-foreground/35",
                       !future && !checked && "border-border bg-background text-foreground hover:border-foreground/30 hover:bg-muted",
                       !future && checked && "border-transparent bg-brand text-brand-foreground",

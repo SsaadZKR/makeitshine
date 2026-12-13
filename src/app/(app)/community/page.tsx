@@ -9,7 +9,8 @@ import { UserAvatar } from "@/components/user-avatar";
 import { Button } from "@/components/ui/button";
 import { getViewer } from "@/lib/auth";
 import { getAnnouncements, getChallenges, getCurrentWeek, getFeed, getLeaderboard } from "@/lib/data";
-import { cn, formatDate } from "@/lib/utils";
+import { formatDate } from "@/lib/utils";
+import { filterChipClass } from "@/components/filter-chip";
 
 export const dynamic = "force-dynamic";
 
@@ -66,12 +67,7 @@ export default async function CommunityPage({
       <div className="no-scrollbar -mx-1 flex gap-1.5 overflow-x-auto px-1 pb-0.5">
         <Link
           href={hrefFor()}
-          className={cn(
-            "inline-flex h-8 shrink-0 items-center rounded-full border px-3.5 text-[12px] font-medium transition-colors",
-            !params.challenge
-              ? "border-foreground bg-foreground text-background"
-              : "border-border bg-card text-muted-foreground hover:border-foreground/25 hover:text-foreground"
-          )}
+          className={filterChipClass(!params.challenge)}
         >
           Everything
         </Link>
@@ -79,12 +75,7 @@ export default async function CommunityPage({
           <Link
             key={mission.id}
             href={hrefFor(mission.id)}
-            className={cn(
-              "inline-flex h-8 shrink-0 items-center rounded-full border px-3.5 text-[12px] font-medium transition-colors",
-              params.challenge === mission.id
-                ? "border-foreground bg-foreground text-background"
-                : "border-border bg-card text-muted-foreground hover:border-foreground/25 hover:text-foreground"
-            )}
+            className={filterChipClass(params.challenge === mission.id)}
           >
             W{mission.week_number} · {mission.title}
           </Link>
@@ -92,7 +83,7 @@ export default async function CommunityPage({
         {activeChallenge && !current.missions.some((m) => m.id === activeChallenge.id) ? (
           <Link
             href={hrefFor(activeChallenge.id)}
-            className="inline-flex h-8 shrink-0 items-center rounded-full border border-foreground bg-foreground px-3.5 text-[12px] font-medium text-background"
+            className={filterChipClass(true)}
           >
             {activeChallenge.title}
           </Link>
@@ -120,7 +111,7 @@ export default async function CommunityPage({
         </div>
 
         <div className="space-y-5">
-          <section className="rounded-xl border border-border bg-card p-5">
+          <section className="surface p-5">
             <SectionHeading title="Most helpful" description="People whose specifics helped someone else." />
             <ul className="mt-4 space-y-3">
               {helpful.map((entry, index) => (
@@ -144,7 +135,7 @@ export default async function CommunityPage({
           </section>
 
           {announcements.length ? (
-            <section className="rounded-xl border border-border bg-card p-5">
+            <section className="surface p-5">
               <p className="eyebrow">Notes from the team</p>
               <div className="mt-4 space-y-4">
                 {announcements.slice(0, 3).map((announcement) => (

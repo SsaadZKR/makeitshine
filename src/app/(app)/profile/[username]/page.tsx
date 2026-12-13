@@ -164,7 +164,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ userna
             />
             <div className="mt-3 space-y-3">
               {reflections.map((reflection) => (
-                <article key={reflection.id} className="rounded-xl border border-border bg-card p-5">
+                <article key={reflection.id} className="surface p-5">
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="text-[13px] font-medium">{reflection.challenge?.title ?? "Weekly reflection"}</p>
                     {!reflection.is_public ? (
@@ -192,7 +192,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ userna
         </div>
 
         <div className="space-y-5">
-          <section className="rounded-xl border border-border bg-card p-5">
+          <section className="surface p-5">
             <div className="flex items-center gap-2">
               <Award className="size-4 text-muted-foreground" />
               <p className="eyebrow">Achievements</p>

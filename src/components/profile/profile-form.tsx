@@ -49,7 +49,7 @@ export function ProfileForm({ profile }: { profile: Profile }) {
 
   return (
     <form action={formAction} className="space-y-6">
-      <div className="flex flex-wrap items-center gap-4 rounded-xl border border-border bg-card p-4">
+      <div className="flex flex-wrap items-center gap-4 surface p-4">
         <UserAvatar name={profile.display_name} src={preview ?? profile.avatar_url} size="lg" />
         <div className="min-w-0 flex-1">
           <p className="text-[13px] font-medium">Profile photo</p>

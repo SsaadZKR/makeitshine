@@ -1,7 +1,11 @@
 -- Make it shine — one-shot setup
 -- Paste this entire file into the Supabase SQL editor and click Run.
--- It creates the schema, RLS policies, functions/triggers and development seed content.
+-- It creates the schema, RLS policies, functions/triggers, check-ins, time blocks and development seed content.
 -- Safe on a fresh project. Do not run twice on the same project.
+
+
+-- 20260101000000_init.sql
+
 
 -- Make it shine — schema
 -- Run with: supabase db push  (or paste into the Supabase SQL editor in order)
@@ -363,11 +367,9 @@ create trigger reflections_updated_at before update on public.reflections
 create trigger posts_updated_at before update on public.posts
   for each row execute function public.set_updated_at();
 
--- ---------------------------------------------------------------------------
+-- 20260101000100_policies.sql
 
--- Row Level Security
 
--- ---------------------------------------------------------------------------
 -- Make it shine — Row Level Security
 -- Every table is protected. Authorization is enforced in the database, not in
 -- the client. Staff checks use security-definer helpers from the init migration.
@@ -930,11 +932,9 @@ create policy "Users delete their own post images"
     and (storage.foldername(name))[1] = (select auth.uid())::text
   );
 
--- ---------------------------------------------------------------------------
+-- 20260101000200_functions.sql
 
--- Functions, triggers and notifications
 
--- ---------------------------------------------------------------------------
 -- Make it shine — functions, guards, notifications and achievements
 -- These run as security definer so background bookkeeping can insert rows that
 -- normal users are not allowed to insert directly.
@@ -1555,12 +1555,70 @@ grant execute on function public.get_theme_proposals() to anon, authenticated;
 grant select on public.achievements to anon, authenticated;
 grant select on public.user_achievements to anon, authenticated;
 
--- ---------------------------------------------------------------------------
+-- 20260311100000_check_ins.sql
 
--- Daily check-ins
 
--- ---------------------------------------------------------------------------
--- Make it shine — daily check-ins for the active monthly season.
+-- Daily check-ins for monthly (and other) challenges.
+-- One row per user / challenge / calendar day.
+
+create table if not exists public.check_ins (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references public.profiles (id) on delete cascade,
+  challenge_id uuid not null references public.challenges (id) on delete cascade,
+  day date not null,
+  note text check (note is null or char_length(note) <= 280),
+  created_at timestamptz not null default now(),
+  unique (user_id, challenge_id, day)
+);
+
+create index if not exists check_ins_user_challenge_idx
+  on public.check_ins (user_id, challenge_id, day);
+
+create index if not exists check_ins_challenge_day_idx
+  on public.check_ins (challenge_id, day);
+
+alter table public.check_ins enable row level security;
+
+drop policy if exists "Check-ins: own, public activity, or staff" on public.check_ins;
+create policy "Check-ins: own, public activity, or staff"
+  on public.check_ins for select
+  to anon, authenticated
+  using (
+    user_id = (select auth.uid())
+    or public.is_staff()
+    or exists (
+      select 1 from public.profiles p
+      where p.id = check_ins.user_id and p.is_public and p.show_activity
+    )
+  );
+
+drop policy if exists "Check-ins: users mark their own days" on public.check_ins;
+create policy "Check-ins: users mark their own days"
+  on public.check_ins for insert
+  to authenticated
+  with check (
+    user_id = (select auth.uid())
+    and exists (
+      select 1 from public.challenges c
+      where c.id = challenge_id
+        and c.is_published
+        and c.starts_at::date <= day
+        and (c.ends_at is null or c.ends_at::date >= day)
+        and day <= (timezone('utc', now()))::date
+    )
+  );
+
+drop policy if exists "Check-ins: users remove their own" on public.check_ins;
+create policy "Check-ins: users remove their own"
+  on public.check_ins for delete
+  to authenticated
+  using (user_id = (select auth.uid()));
+
+-- 20260312100000_daily_checkins.sql
+
+
+-- Daily check-in grid for the active monthly season.
+-- One row per member / season / day, with an optional note.
 
 create table if not exists public.daily_checkins (
   id uuid primary key default gen_random_uuid(),
@@ -1569,7 +1627,7 @@ create table if not exists public.daily_checkins (
   day_number integer not null check (day_number between 1 and 31),
   check_date date not null,
   completed boolean not null default false,
-  note text,
+  note text check (note is null or char_length(note) <= 280),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   unique (user_id, season_id, day_number)
@@ -1580,8 +1638,9 @@ create index if not exists daily_checkins_user_season_idx
 
 alter table public.daily_checkins enable row level security;
 
-drop policy if exists "members manage their own daily check-ins" on public.daily_checkins;
-create policy "members manage their own daily check-ins"
+drop policy if exists "Daily check-ins: members manage their own"
+  on public.daily_checkins;
+create policy "Daily check-ins: members manage their own"
   on public.daily_checkins
   for all
   to authenticated
@@ -1590,6 +1649,41 @@ create policy "members manage their own daily check-ins"
 
 drop trigger if exists daily_checkins_updated_at on public.daily_checkins;
 create trigger daily_checkins_updated_at before update on public.daily_checkins
+  for each row execute function public.set_updated_at();
+
+-- 20260313100000_daily_time_blocks.sql
+
+
+-- Daily time blocks: a simple per-day plan for each member.
+
+create table if not exists public.daily_time_blocks (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references public.profiles (id) on delete cascade,
+  block_date date not null,
+  start_time time not null,
+  end_time time not null,
+  title text not null check (char_length(title) between 1 and 120),
+  note text check (note is null or char_length(note) <= 280),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  constraint daily_time_blocks_order check (end_time > start_time)
+);
+
+create index if not exists daily_time_blocks_user_date_idx
+  on public.daily_time_blocks (user_id, block_date, start_time);
+
+alter table public.daily_time_blocks enable row level security;
+
+drop policy if exists "Time blocks: members manage their own" on public.daily_time_blocks;
+create policy "Time blocks: members manage their own"
+  on public.daily_time_blocks
+  for all
+  to authenticated
+  using (auth.uid() = user_id)
+  with check (auth.uid() = user_id);
+
+drop trigger if exists daily_time_blocks_updated_at on public.daily_time_blocks;
+create trigger daily_time_blocks_updated_at before update on public.daily_time_blocks
   for each row execute function public.set_updated_at();
 
 -- ---------------------------------------------------------------------------

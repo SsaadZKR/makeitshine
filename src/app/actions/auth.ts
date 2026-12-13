@@ -65,8 +65,16 @@ export async function signUpAction(_prev: AuthState, formData: FormData): Promis
     return { error: error.message.includes("already registered") ? "An account with that email already exists." : error.message };
   }
 
+  // With email confirmation disabled, signUp returns a session immediately.
+  // If a session is still missing, fall back to a normal sign-in.
   if (!data.session) {
-    return { message: "Check your inbox to confirm your email, then sign in." };
+    const { error: signInError } = await supabase.auth.signInWithPassword({
+      email: parsed.data.email,
+      password: parsed.data.password,
+    });
+    if (signInError) {
+      return { error: "Your account was created. Sign in with your email and password to continue." };
+    }
   }
 
   redirect("/dashboard");

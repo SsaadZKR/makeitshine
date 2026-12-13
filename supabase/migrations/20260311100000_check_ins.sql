@@ -1,7 +1,7 @@
 -- Daily check-ins for monthly (and other) challenges.
 -- One row per user / challenge / calendar day.
 
-create table public.check_ins (
+create table if not exists public.check_ins (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references public.profiles (id) on delete cascade,
   challenge_id uuid not null references public.challenges (id) on delete cascade,
@@ -11,14 +11,15 @@ create table public.check_ins (
   unique (user_id, challenge_id, day)
 );
 
-create index check_ins_user_challenge_idx
+create index if not exists check_ins_user_challenge_idx
   on public.check_ins (user_id, challenge_id, day);
 
-create index check_ins_challenge_day_idx
+create index if not exists check_ins_challenge_day_idx
   on public.check_ins (challenge_id, day);
 
 alter table public.check_ins enable row level security;
 
+drop policy if exists "Check-ins: own, public activity, or staff" on public.check_ins;
 create policy "Check-ins: own, public activity, or staff"
   on public.check_ins for select
   to anon, authenticated
@@ -31,6 +32,7 @@ create policy "Check-ins: own, public activity, or staff"
     )
   );
 
+drop policy if exists "Check-ins: users mark their own days" on public.check_ins;
 create policy "Check-ins: users mark their own days"
   on public.check_ins for insert
   to authenticated
@@ -46,6 +48,7 @@ create policy "Check-ins: users mark their own days"
     )
   );
 
+drop policy if exists "Check-ins: users remove their own" on public.check_ins;
 create policy "Check-ins: users remove their own"
   on public.check_ins for delete
   to authenticated

@@ -22,7 +22,7 @@ export default async function LoginPage({
       </p>
 
       {!isSupabaseConfigured ? (
-        <p className="mt-5 rounded-lg border border-amber-300/60 bg-amber-50 p-3 text-[12px] leading-5 text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
+        <p className="mt-5 rounded-lg border border-warning-line bg-warning-soft p-3 text-[12px] leading-5 text-warning dark:border-warning/40 dark:bg-warning-soft0/10 dark:text-warning">
           Demo mode is on, so sign-in is disabled. Add your Supabase keys to <code className="font-mono">.env.local</code> to
           enable real accounts. You can still browse the app with the sample member.
         </p>

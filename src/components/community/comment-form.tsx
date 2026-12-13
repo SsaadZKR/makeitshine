@@ -16,7 +16,7 @@ export function CommentForm({ postId, viewer }: { postId: string; viewer: Viewer
   const [body, setBody] = useState("");
 
   return (
-    <form action={formAction} className="rounded-xl border border-border bg-card p-4">
+    <form action={formAction} className="surface p-4">
       <input type="hidden" name="post_id" value={postId} />
       <div className="flex gap-3">
         <UserAvatar name={viewer?.profile.display_name ?? "You"} src={viewer?.profile.avatar_url ?? null} size="sm" />

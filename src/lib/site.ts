@@ -9,6 +9,7 @@ export const siteConfig = {
 export const navItems = [
   { href: "/dashboard", label: "Today", icon: "house" },
   { href: "/tracker", label: "Daily check-in", icon: "calendar" },
+  { href: "/time", label: "Daily time", icon: "clock" },
   { href: "/challenges", label: "Challenges", icon: "compass" },
   { href: "/explore", label: "Explore", icon: "sparkles" },
   { href: "/community", label: "Community", icon: "messages-square" },

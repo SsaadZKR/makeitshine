@@ -23,6 +23,7 @@ import {
   demoSeasons,
   demoSuggestions,
   demoThemeProposals,
+  demoTimeBlocks,
   demoUserAchievements,
   demoWeekChallenge,
   currentDemoWeek,
@@ -56,6 +57,7 @@ import type {
   SavedChallenge,
   Season,
   ThemeProposal,
+  TimeBlock,
   UserAchievement,
 } from "@/lib/types";
 import { daysBetween } from "@/lib/utils";
@@ -331,6 +333,33 @@ export const getDailyCheckIns = cache(async (seasonId: string): Promise<DailyChe
     fail("Could not load daily check-ins", error.message);
   }
   return (data ?? []) as DailyCheckIn[];
+});
+
+export const getTimeBlocks = cache(async (dateKey: string): Promise<TimeBlock[]> => {
+  if (!isSupabaseConfigured) {
+    return demoTimeBlocks
+      .filter((block) => block.block_date === dateKey)
+      .sort((a, b) => a.start_time.localeCompare(b.start_time));
+  }
+  const viewer = await getViewer();
+  if (!viewer) return [];
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("daily_time_blocks")
+    .select("*")
+    .eq("user_id", viewer.id)
+    .eq("block_date", dateKey)
+    .order("start_time", { ascending: true });
+  // Schema may not be applied yet — show an empty planner instead of crashing.
+  if (error) {
+    if (/daily_time_blocks|schema cache|does not exist/i.test(error.message)) return [];
+    fail("Could not load time blocks", error.message);
+  }
+  return ((data ?? []) as TimeBlock[]).map((block) => ({
+    ...block,
+    start_time: String(block.start_time).slice(0, 5),
+    end_time: String(block.end_time).slice(0, 5),
+  }));
 });
 
 export const getParticipation = cache(async (challengeId: string): Promise<Participation | null> => {

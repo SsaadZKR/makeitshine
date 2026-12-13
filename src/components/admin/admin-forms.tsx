@@ -68,10 +68,20 @@ function DialogForm({
   );
 }
 
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
+function Field({
+  label,
+  htmlFor,
+  children,
+}: {
+  label: string;
+  htmlFor: string;
+  children: React.ReactNode;
+}) {
   return (
     <div className="space-y-1.5">
-      <Label className="text-[12px]">{label}</Label>
+      <Label htmlFor={htmlFor} className="text-[12px]">
+        {label}
+      </Label>
       {children}
     </div>
   );
@@ -87,24 +97,24 @@ export function SeasonDialog({ season }: { season?: Season }) {
     >
       <form action={action} className="space-y-3">
         {season ? <input type="hidden" name="id" value={season.id} /> : null}
-        <Field label="Name">
-          <input name="name" required minLength={3} maxLength={80} defaultValue={season?.name ?? ""} className={field} placeholder="BREAK YOUR ROUTINE" />
+        <Field label="Name" htmlFor="season-name">
+          <input id="season-name" name="name" required minLength={3} maxLength={80} defaultValue={season?.name ?? ""} className={field} placeholder="BREAK YOUR ROUTINE" />
         </Field>
-        <Field label="Description">
-          <textarea name="description" required minLength={10} defaultValue={season?.description ?? ""} className={textarea} />
+        <Field label="Description" htmlFor="season-description">
+          <textarea id="season-description" name="description" required minLength={10} defaultValue={season?.description ?? ""} className={textarea} />
         </Field>
-        <Field label="Objective">
-          <input name="objective" required minLength={5} maxLength={400} defaultValue={season?.objective ?? ""} className={field} />
+        <Field label="Objective" htmlFor="season-objective">
+          <input id="season-objective" name="objective" required minLength={5} maxLength={400} defaultValue={season?.objective ?? ""} className={field} />
         </Field>
         <div className="grid gap-3 sm:grid-cols-3">
-          <Field label="Start">
-            <input type="date" name="start_date" required defaultValue={dateInput(season?.start_date)} className={field} />
+          <Field label="Start" htmlFor="season-start_date">
+            <input id="season-start_date" type="date" name="start_date" required defaultValue={dateInput(season?.start_date)} className={field} />
           </Field>
-          <Field label="End">
-            <input type="date" name="end_date" required defaultValue={dateInput(season?.end_date)} className={field} />
+          <Field label="End" htmlFor="season-end_date">
+            <input id="season-end_date" type="date" name="end_date" required defaultValue={dateInput(season?.end_date)} className={field} />
           </Field>
-          <Field label="Status">
-            <select name="status" defaultValue={season?.status ?? "upcoming"} className={field}>
+          <Field label="Status" htmlFor="season-status">
+            <select id="season-status" name="status" defaultValue={season?.status ?? "upcoming"} className={field}>
               <option value="upcoming">Upcoming</option>
               <option value="active">Active</option>
               <option value="completed">Completed</option>
@@ -138,56 +148,56 @@ export function ChallengeDialog({
     >
       <form action={action} className="space-y-3">
         {challenge ? <input type="hidden" name="id" value={challenge.id} /> : null}
-        <Field label="Title">
-          <input name="title" required minLength={3} maxLength={120} defaultValue={challenge?.title ?? ""} className={field} />
+        <Field label="Title" htmlFor="challenge-title">
+          <input id="challenge-title" name="title" required minLength={3} maxLength={120} defaultValue={challenge?.title ?? ""} className={field} />
         </Field>
-        <Field label="Description">
-          <textarea name="description" required minLength={10} defaultValue={challenge?.description ?? ""} className={textarea} />
+        <Field label="Description" htmlFor="challenge-description">
+          <textarea id="challenge-description" name="description" required minLength={10} defaultValue={challenge?.description ?? ""} className={textarea} />
         </Field>
-        <Field label="Instructions (one idea per paragraph)">
-          <textarea name="instructions" required minLength={10} rows={6} defaultValue={challenge?.instructions ?? ""} className={textarea} />
+        <Field label="Instructions (one idea per paragraph)" htmlFor="challenge-instructions">
+          <textarea id="challenge-instructions" name="instructions" required minLength={10} rows={6} defaultValue={challenge?.instructions ?? ""} className={textarea} />
         </Field>
         <div className="grid gap-3 sm:grid-cols-2">
-          <Field label="Kind">
-            <select name="kind" defaultValue={challenge?.kind ?? "weekly"} className={field}>
+          <Field label="Kind" htmlFor="challenge-kind">
+            <select id="challenge-kind" name="kind" defaultValue={challenge?.kind ?? "weekly"} className={field}>
               <option value="monthly">Monthly challenge</option>
               <option value="weekly">Weekly mission</option>
               <option value="daily">Daily mini</option>
               <option value="standalone">Standalone</option>
             </select>
           </Field>
-          <Field label="Category">
-            <select name="category_id" required defaultValue={challenge?.category_id ?? ""} className={field}>
+          <Field label="Category" htmlFor="challenge-category_id">
+            <select id="challenge-category_id" name="category_id" required defaultValue={challenge?.category_id ?? ""} className={field}>
               <option value="" disabled>Pick one</option>
               {categories.map((category) => (
                 <option key={category.id} value={category.id}>{category.name}</option>
               ))}
             </select>
           </Field>
-          <Field label="Season (optional)">
-            <select name="season_id" defaultValue={challenge?.season_id ?? ""} className={field}>
+          <Field label="Season (optional)" htmlFor="challenge-season_id">
+            <select id="challenge-season_id" name="season_id" defaultValue={challenge?.season_id ?? ""} className={field}>
               <option value="">No season</option>
               {seasons.map((season) => <option key={season.id} value={season.id}>{season.name}</option>)}
             </select>
           </Field>
-          <Field label="Difficulty">
-            <select name="difficulty" defaultValue={challenge?.difficulty ?? "balanced"} className={field}>
+          <Field label="Difficulty" htmlFor="challenge-difficulty">
+            <select id="challenge-difficulty" name="difficulty" defaultValue={challenge?.difficulty ?? "balanced"} className={field}>
               <option value="gentle">Gentle</option>
               <option value="balanced">Balanced</option>
               <option value="stretch">A stretch</option>
             </select>
           </Field>
-          <Field label="Duration (minutes)">
-            <input type="number" name="duration_minutes" min={1} max={10080} required defaultValue={challenge?.duration_minutes ?? 30} className={field} />
+          <Field label="Duration (minutes)" htmlFor="challenge-duration_minutes">
+            <input id="challenge-duration_minutes" type="number" name="duration_minutes" min={1} max={10080} required defaultValue={challenge?.duration_minutes ?? 30} className={field} />
           </Field>
-          <Field label="Week number (weekly only)">
-            <input type="number" name="week_number" min={1} max={5} defaultValue={challenge?.week_number ?? ""} className={field} />
+          <Field label="Week number (weekly only)" htmlFor="challenge-week_number">
+            <input id="challenge-week_number" type="number" name="week_number" min={1} max={5} defaultValue={challenge?.week_number ?? ""} className={field} />
           </Field>
-          <Field label="Starts">
-            <input type="datetime-local" name="starts_at" required defaultValue={localInput(challenge?.starts_at)} className={field} />
+          <Field label="Starts" htmlFor="challenge-starts_at">
+            <input id="challenge-starts_at" type="datetime-local" name="starts_at" required defaultValue={localInput(challenge?.starts_at)} className={field} />
           </Field>
-          <Field label="Ends (optional)">
-            <input type="datetime-local" name="ends_at" defaultValue={localInput(challenge?.ends_at)} className={field} />
+          <Field label="Ends (optional)" htmlFor="challenge-ends_at">
+            <input id="challenge-ends_at" type="datetime-local" name="ends_at" defaultValue={localInput(challenge?.ends_at)} className={field} />
           </Field>
         </div>
         <label className="flex items-center gap-2 text-[12.5px]">
@@ -208,11 +218,11 @@ export function CategoryDialog() {
   return (
     <DialogForm title="Add category" description="A new area for challenges to live in." trigger="New category">
       <form action={action} className="space-y-3">
-        <Field label="Name">
-          <input name="name" required minLength={2} maxLength={50} className={field} />
+        <Field label="Name" htmlFor="category-name">
+          <input id="category-name" name="name" required minLength={2} maxLength={50} className={field} />
         </Field>
-        <Field label="Description">
-          <input name="description" maxLength={200} className={field} />
+        <Field label="Description" htmlFor="category-description">
+          <input id="category-description" name="description" maxLength={200} className={field} />
         </Field>
         <FormMessage state={state} />
         <div className="flex justify-end pt-2">
@@ -233,15 +243,15 @@ export function AnnouncementDialog({ announcement }: { announcement?: Announceme
     >
       <form action={action} className="space-y-3">
         {announcement ? <input type="hidden" name="id" value={announcement.id} /> : null}
-        <Field label="Title">
-          <input name="title" required minLength={3} maxLength={120} defaultValue={announcement?.title ?? ""} className={field} />
+        <Field label="Title" htmlFor="announcement-title">
+          <input id="announcement-title" name="title" required minLength={3} maxLength={120} defaultValue={announcement?.title ?? ""} className={field} />
         </Field>
-        <Field label="Message">
-          <textarea name="body" required minLength={3} maxLength={2000} defaultValue={announcement?.body ?? ""} className={textarea} />
+        <Field label="Message" htmlFor="announcement-body">
+          <textarea id="announcement-body" name="body" required minLength={3} maxLength={2000} defaultValue={announcement?.body ?? ""} className={textarea} />
         </Field>
         <div className="grid gap-3 sm:grid-cols-2">
-          <Field label="Kind">
-            <select name="kind" defaultValue={announcement?.kind ?? "update"} className={field}>
+          <Field label="Kind" htmlFor="announcement-kind">
+            <select id="announcement-kind" name="kind" defaultValue={announcement?.kind ?? "update"} className={field}>
               <option value="update">Update</option>
               <option value="event">Event</option>
               <option value="note">Note</option>

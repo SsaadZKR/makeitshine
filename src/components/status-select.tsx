@@ -24,7 +24,7 @@ export function StatusSelect({
   disabled?: boolean;
 }) {
   const router = useRouter();
-  const [pending, startTransition] = React.useState(false);
+  const [pending, setPending] = React.useState(false);
   const invoke = action as unknown as (id: string, value: string) => Promise<ActionResult>;
 
   return (
@@ -34,7 +34,7 @@ export function StatusSelect({
       disabled={disabled || pending}
       onChange={(event) => {
         const next = event.target.value;
-        startTransition(true);
+        setPending(true);
         void invoke(id, next)
           .then((result) => {
             if (result.ok) {
@@ -45,10 +45,10 @@ export function StatusSelect({
             }
           })
           .catch((error: unknown) => toast.error(errorMessage(error)))
-          .finally(() => startTransition(false));
+          .finally(() => setPending(false));
       }}
       className={cn(
-        "h-8 rounded-md border border-border bg-card px-2 text-[11.5px] font-medium outline-none focus:border-foreground/30 disabled:opacity-50"
+        "h-10 rounded-md border border-border bg-card px-2 text-[11.5px] font-medium outline-none focus:border-foreground/30 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50"
       )}
     >
       {options.map((option) => (

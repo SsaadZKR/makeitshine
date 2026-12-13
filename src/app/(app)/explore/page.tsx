@@ -30,6 +30,7 @@ import {
 } from "@/lib/data";
 import { cn, formatDate } from "@/lib/utils";
 import type { LeaderboardKind } from "@/lib/types";
+import { filterChipClass } from "@/components/filter-chip";
 
 export const dynamic = "force-dynamic";
 
@@ -88,7 +89,7 @@ export default async function ExplorePage({
           <DailyPicker challenges={dailies} />
         </section>
 
-        <section className="rounded-xl border border-border bg-card p-5">
+        <section className="surface p-5">
           <div className="flex items-center gap-2">
             <Users className="size-4 text-muted-foreground" />
             <p className="eyebrow">The pulse</p>
@@ -127,7 +128,7 @@ export default async function ExplorePage({
         />
         <div className="mt-4 grid gap-4 lg:grid-cols-3">
           {proposals.map((proposal) => (
-            <article key={proposal.id} className="flex flex-col rounded-xl border border-border bg-card p-5">
+            <article key={proposal.id} className="flex flex-col surface p-5">
               <div className="flex items-start justify-between gap-3">
                 <h3 className="font-heading text-[17px] leading-tight font-medium tracking-[-0.03em]">
                   {proposal.title}
@@ -163,14 +164,14 @@ export default async function ExplorePage({
         </div>
 
         <div className="mt-4 grid gap-4 lg:grid-cols-[1fr_1fr]">
-          <div className="rounded-xl border border-border bg-card p-5">
+          <div className="surface p-5">
             <p className="eyebrow">Suggest a theme</p>
             <h3 className="mt-1.5 font-heading text-[17px] font-medium">What should we work on next?</h3>
             <div className="mt-4">
               {viewer ? <ThemeProposalForm /> : <SignInNote href="/login?next=/explore" />}
             </div>
           </div>
-          <div className="rounded-xl border border-border bg-card p-5">
+          <div className="surface p-5">
             <p className="eyebrow">Suggest a challenge</p>
             <h3 className="mt-1.5 font-heading text-[17px] font-medium">One small mission you&apos;d actually do</h3>
             <div className="mt-4">
@@ -187,18 +188,13 @@ export default async function ExplorePage({
           description="Recognition for showing up, being useful and making things — not for being best."
         />
         <div className="mt-4 grid gap-4 lg:grid-cols-[1.6fr_1fr]">
-          <div className="rounded-xl border border-border bg-card p-5">
+          <div className="surface p-5">
             <div className="no-scrollbar -mx-1 flex gap-1.5 overflow-x-auto px-1 pb-3">
               {boards.map((item) => (
                 <Link
                   key={item.kind}
                   href={`/explore?board=${item.kind}`}
-                  className={cn(
-                    "inline-flex h-8 shrink-0 items-center rounded-full border px-3.5 text-[12px] font-medium transition-colors",
-                    board === item.kind
-                      ? "border-foreground bg-foreground text-background"
-                      : "border-border bg-card text-muted-foreground hover:border-foreground/25 hover:text-foreground"
-                  )}
+                  className={filterChipClass(board === item.kind)}
                 >
                   {item.label}
                 </Link>
@@ -230,7 +226,7 @@ export default async function ExplorePage({
           </div>
 
           <div className="space-y-4">
-            <div className="rounded-xl border border-border bg-card p-5">
+            <div className="surface p-5">
               <div className="flex items-center gap-2">
                 <Lightbulb className="size-4 text-muted-foreground" />
                 <p className="eyebrow">Ideas from members</p>

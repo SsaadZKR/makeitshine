@@ -248,8 +248,12 @@ export function useStoryEngine() {
     if (screen !== "story") return;
     const onKey = (event: KeyboardEvent) => {
       if (readerOpen) return;
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
       const target = event.target as HTMLElement | null;
-      if (target && ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName)) return;
+      // Focused controls keep their own Space/Enter behaviour; the reading
+      // shortcuts only apply when focus is on the document/story surface.
+      if (target && ["INPUT", "TEXTAREA", "SELECT", "BUTTON", "A"].includes(target.tagName)) return;
+      if (target?.closest('[role="button"], [role="switch"], [contenteditable="true"]')) return;
       const current = script[sessionRef.current.nodeId];
       if (!current) return;
       if (current.type === "line" && (event.key === " " || event.key === "Enter")) {

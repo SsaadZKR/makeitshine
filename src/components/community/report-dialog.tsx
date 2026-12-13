@@ -68,7 +68,7 @@ export function ReportDialog({
               name="reason"
               required
               defaultValue=""
-              className="h-10 w-full rounded-lg border border-border bg-card px-3 text-[13px] outline-none focus:border-foreground/30"
+              className="h-10 w-full rounded-lg border border-border bg-card px-3 text-[13px] outline-none focus:border-foreground/30 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
               <option value="" disabled>
                 Choose a reason

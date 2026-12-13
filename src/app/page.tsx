@@ -322,9 +322,9 @@ export default async function HomePage() {
                   <Link
                     key={mission.id}
                     href={`/challenges/${mission.slug}`}
-                    className={`group relative flex flex-col rounded-xl border p-5 transition-all hover:-translate-y-0.5 hover:shadow-md ${
+                    className={`group relative flex flex-col surface surface-lift p-5 ${
                       isCurrent
-                        ? "border-foreground/25 bg-card shadow-sm"
+                        ? "border-foreground/25"
                         : "border-border bg-card/60 hover:bg-card"
                     }`}
                   >
@@ -404,7 +404,7 @@ export default async function HomePage() {
                 ].map(([title, category, time], index) => (
                   <div
                     key={title}
-                    className="group flex items-start gap-3 rounded-xl border border-border bg-card p-4 transition-colors hover:border-foreground/20"
+                    className="group flex items-start gap-3 surface p-4 transition-colors hover:border-foreground/20"
                   >
                     <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-md bg-muted font-mono text-[10px] text-muted-foreground">
                       {String(index + 1).padStart(2, "0")}
@@ -439,7 +439,7 @@ export default async function HomePage() {
 
             <div className="mt-8 grid gap-4 lg:grid-cols-3">
               {feed.map((post) => (
-                <article key={post.id} className="flex flex-col rounded-xl border border-border bg-card p-5">
+                <article key={post.id} className="flex flex-col surface p-5">
                   <div className="flex items-center gap-2.5">
                     <UserAvatar name={post.author.display_name} src={post.author.avatar_url} size="sm" />
                     <div className="min-w-0">
@@ -450,7 +450,7 @@ export default async function HomePage() {
                       </p>
                     </div>
                   </div>
-                  <p className="mt-4 line-clamp-5 whitespace-pre-line text-[13px] leading-6 text-foreground/85">
+                  <p className="prose-user mt-4 line-clamp-5 whitespace-pre-line text-[13px] leading-6 text-foreground/85">
                     {post.body}
                   </p>
                   <div className="mt-auto flex items-center gap-4 pt-5 font-mono text-[10px] text-muted-foreground">

@@ -26,7 +26,7 @@ export function DailyPicker({ challenges }: { challenges: Challenge[] }) {
   if (!challenge) return null;
 
   return (
-    <div className="relative overflow-hidden rounded-xl border border-border bg-card p-5">
+    <div className="relative overflow-hidden surface p-5">
       <div className="flex items-center justify-between">
         <p className="eyebrow">Daily mini · pick one</p>
         <span className="font-mono text-[10px] text-muted-foreground">

@@ -109,6 +109,18 @@ export interface DailyCheckIn {
   updated_at: string;
 }
 
+export interface TimeBlock {
+  id: string;
+  user_id: string;
+  block_date: string;
+  start_time: string;
+  end_time: string;
+  title: string;
+  note: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
 export interface Reflection {
   id: string;
   user_id: string;

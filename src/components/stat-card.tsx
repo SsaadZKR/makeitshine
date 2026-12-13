@@ -14,7 +14,7 @@ export function StatCard({
   className?: string;
 }) {
   return (
-    <div className={cn("rounded-xl border border-border bg-card p-4", className)}>
+    <div className={cn("surface p-4", className)}>
       <div className="flex items-center justify-between">
         <p className="eyebrow">{label}</p>
         {icon ? <span className="text-muted-foreground">{icon}</span> : null}
