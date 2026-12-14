@@ -44,6 +44,9 @@ import type {
   DailyCheckIn,
   Comment,
   DuoInvitation,
+  GoalVault,
+  PrivateGoalRow,
+  VisionPhotoRow,
   FeedFilters,
   LeaderboardEntry,
   LeaderboardKind,
@@ -360,6 +363,56 @@ export const getTimeBlocks = cache(async (dateKey: string): Promise<TimeBlock[]>
     start_time: String(block.start_time).slice(0, 5),
     end_time: String(block.end_time).slice(0, 5),
   }));
+});
+
+export const getGoalVault = cache(async (): Promise<GoalVault | null> => {
+  if (!isSupabaseConfigured) return null;
+  const viewer = await getViewer();
+  if (!viewer) return null;
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("goal_vaults")
+    .select("*")
+    .eq("user_id", viewer.id)
+    .maybeSingle<GoalVault>();
+  if (error) {
+    if (/goal_vaults|schema cache|does not exist/i.test(error.message)) return null;
+    fail("Could not load your private vault", error.message);
+  }
+  return data ?? null;
+});
+
+export const getPrivateGoals = cache(async (): Promise<PrivateGoalRow[]> => {
+  if (!isSupabaseConfigured) return [];
+  const viewer = await getViewer();
+  if (!viewer) return [];
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("private_goals")
+    .select("*")
+    .eq("user_id", viewer.id);
+  if (error) {
+    if (/private_goals|schema cache|does not exist/i.test(error.message)) return [];
+    fail("Could not load your private goals", error.message);
+  }
+  return (data ?? []) as PrivateGoalRow[];
+});
+
+export const getVisionPhotos = cache(async (): Promise<VisionPhotoRow[]> => {
+  if (!isSupabaseConfigured) return [];
+  const viewer = await getViewer();
+  if (!viewer) return [];
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("vision_photos")
+    .select("*")
+    .eq("user_id", viewer.id)
+    .order("created_at", { ascending: true });
+  if (error) {
+    if (/vision_photos|schema cache|does not exist/i.test(error.message)) return [];
+    fail("Could not load your vision board", error.message);
+  }
+  return (data ?? []) as VisionPhotoRow[];
 });
 
 export const getParticipation = cache(async (challengeId: string): Promise<Participation | null> => {

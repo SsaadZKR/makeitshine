@@ -4,6 +4,7 @@ import { Bell, Search } from "lucide-react";
 import { AppShellFrame } from "@/components/app-shell/frame";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { LanguageSwitcher } from "@/components/language-switcher";
 import type { Viewer } from "@/lib/types";
 
 import { UserMenu } from "./user-menu";
@@ -50,6 +51,7 @@ export function Shell({
               DEMO MODE
             </Badge>
           ) : null}
+          <LanguageSwitcher compact />
           <Button variant="ghost" size="icon-sm" asChild>
             <Link href="/notifications" aria-label={`Notifications${unread ? `, ${unread} unread` : ""}`} className="relative">
               <Bell className="size-[18px]" />

@@ -1,18 +1,22 @@
 import Link from "next/link";
 
 import { Brand } from "@/components/brand";
+import { LanguageSwitcher } from "@/components/language-switcher";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
+import { createT } from "@/lib/i18n";
+import { getLang } from "@/lib/server-lang";
 
 const links = [
-  { href: "/#how", label: "How it works" },
-  { href: "/story", label: "The story" },
-  { href: "/challenges", label: "Challenges" },
-  { href: "/community", label: "Community" },
-  { href: "/leaderboard", label: "Leaderboard" },
+  { href: "/#how", label: "home.howItWorks" },
+  { href: "/story", label: "home.storyLabel" },
+  { href: "/challenges", label: "nav.challenges" },
+  { href: "/community", label: "nav.community" },
+  { href: "/leaderboard", label: "nav.leaderboard" },
 ];
 
-export function MarketingHeader() {
+export async function MarketingHeader() {
+  const t = createT(await getLang());
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur">
       <div className="container-page flex h-16 items-center justify-between gap-4">
@@ -24,17 +28,18 @@ export function MarketingHeader() {
               href={link.href}
               className="text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground"
             >
-              {link.label}
+              {t(link.label)}
             </Link>
           ))}
         </nav>
         <div className="flex items-center gap-1.5">
+          <LanguageSwitcher compact />
           <ThemeToggle />
           <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
-            <Link href="/login">Sign in</Link>
+            <Link href="/login">{t("nav.signIn")}</Link>
           </Button>
           <Button asChild variant="brand" size="sm">
-            <Link href="/register">Start this month</Link>
+            <Link href="/register">{t("home.hero.cta")}</Link>
           </Button>
         </div>
       </div>

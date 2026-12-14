@@ -121,6 +121,34 @@ export interface TimeBlock {
   updated_at: string;
 }
 
+export interface GoalVault {
+  user_id: string;
+  salt: string;
+  verifier: string;
+  iv: string;
+  created_at: string;
+}
+
+export interface PrivateGoalRow {
+  id: string;
+  user_id: string;
+  scope: "month" | "year";
+  period: string;
+  iv: string;
+  ciphertext: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface VisionPhotoRow {
+  id: string;
+  user_id: string;
+  month_key: string;
+  iv: string;
+  ciphertext: string;
+  created_at: string;
+}
+
 export interface Reflection {
   id: string;
   user_id: string;

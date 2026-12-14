@@ -26,12 +26,15 @@ import {
   getFeed,
   getPublicPulse,
 } from "@/lib/data";
+import { createT } from "@/lib/i18n";
+import { getLang } from "@/lib/server-lang";
 import { categoryAccent, difficultyLabel } from "@/lib/site";
 import { formatDateRange, pluralize } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
+  const t = createT(await getLang());
   const [season, current, feed, pulse, categories, announcements] = await Promise.all([
     getActiveSeason(),
     getCurrentWeek(),
@@ -69,30 +72,29 @@ export default async function HomePage() {
               </div>
 
               <h1 className="display-title mt-7 text-[clamp(3.2rem,8.6vw,7.4rem)]">
-                Do one thing
+                {t("home.hero.line1")}
                 <br />
-                your autopilot
+                {t("home.hero.line2")}
                 <br />
                 <span className="relative inline-block">
-                  would never choose.
+                  {t("home.hero.line3")}
                   <span className="absolute -bottom-2 left-0 h-[6px] w-[94%] rounded-full bg-brand sm:h-2" />
                 </span>
               </h1>
 
               <p className="mt-8 max-w-[34rem] text-[16px] leading-7 text-muted-foreground sm:text-[17px]">
-                A monthly practice for deliberate growth. One challenge, four weekly missions,
-                small daily experiments — and people doing them alongside you. No streak to protect.
+                {t("home.hero.body")}
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Button asChild size="lg" variant="brand">
                   <Link href="/register">
-                    Start this month <ArrowRight className="size-4" />
+                    {t("home.hero.cta")} <ArrowRight className="size-4" />
                   </Link>
                 </Button>
                 <Button asChild size="lg" variant="outline">
                   <Link href={current.challenge ? `/challenges/${current.challenge.slug}` : "/challenges"}>
-                    See this week&apos;s mission
+                    {t("home.hero.see")}
                   </Link>
                 </Button>
               </div>
@@ -101,14 +103,14 @@ export default async function HomePage() {
                 href="/story"
                 className="mt-4 inline-flex items-center gap-1.5 text-[12px] font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
               >
-                Or try the three-minute story <ArrowRight className="size-3.5" />
+                {t("home.story")} <ArrowRight className="size-3.5" />
               </Link>
 
               <dl className="mt-10 flex flex-wrap gap-x-10 gap-y-4">
                 {[
-                  { label: "Members", value: pulse.members },
-                  { label: "Missions completed", value: pulse.completions },
-                  { label: "Reflections shared", value: pulse.reflections },
+                  { label: t("home.stat.members"), value: pulse.members },
+                  { label: t("home.stat.completions"), value: pulse.completions },
+                  { label: t("home.stat.reflections"), value: pulse.reflections },
                 ].map((item) => (
                   <div key={item.label}>
                     <dt className="eyebrow">{item.label}</dt>
@@ -134,7 +136,7 @@ export default async function HomePage() {
               <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-[0_24px_60px_-32px_rgba(23,24,23,0.28)]">
                 <div className="flex items-center justify-between border-b border-border bg-brand-soft px-5 py-3">
                   <span className="font-mono text-[10px] font-semibold tracking-[0.16em] uppercase">
-                    This week&apos;s mission
+                    {t("home.week")}
                   </span>
                   <span className="flex items-center gap-1.5 font-mono text-[10px] text-muted-foreground">
                     <CalendarDays className="size-3.5" />
@@ -180,7 +182,7 @@ export default async function HomePage() {
 
                     <Button asChild className="mt-6 w-full" size="lg">
                       <Link href={`/challenges/${current.challenge.slug}`}>
-                        Open the mission <ArrowUpRight className="size-4" />
+                        {t("home.openMission")} <ArrowUpRight className="size-4" />
                       </Link>
                     </Button>
 
@@ -258,9 +260,9 @@ export default async function HomePage() {
           <div className="container-page py-16 lg:py-24">
             <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
               <div>
-                <p className="eyebrow">The idea</p>
+                <p className="eyebrow">{t("home.idea")}</p>
                 <h2 className="section-title mt-3 max-w-sm">
-                  Not a productivity system. A practice.
+                  {t("home.idea.title")}
                 </h2>
               </div>
               <div className="grid gap-8 sm:grid-cols-3">
@@ -297,7 +299,7 @@ export default async function HomePage() {
           <div className="container-page py-16 lg:py-20">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="eyebrow">This season</p>
+                <p className="eyebrow">{t("home.season")}</p>
                 <h2 className="section-title mt-2">
                   {season ? season.name : "Your next month"}
                 </h2>
@@ -309,7 +311,7 @@ export default async function HomePage() {
               </div>
               <Button asChild variant="outline">
                 <Link href="/challenges">
-                  All challenges <ArrowRight className="size-4" />
+                  {t("home.allChallenges")} <ArrowRight className="size-4" />
                 </Link>
               </Button>
             </div>
@@ -373,11 +375,10 @@ export default async function HomePage() {
           <div className="container-page py-16 lg:py-20">
             <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
               <div>
-                <p className="eyebrow">Daily minis</p>
+                <p className="eyebrow">{t("home.daily")}</p>
                 <h2 className="section-title mt-2">Small enough to actually do.</h2>
                 <p className="mt-3 max-w-md text-[14px] leading-6 text-muted-foreground">
-                  Twelve optional prompts sit alongside the weekly missions. Fifteen minutes on a
-                  Tuesday still counts as a month well spent.
+                  {t("home.daily.body")}
                 </p>
                 <div className="mt-6 flex flex-wrap gap-2">
                   {categories.slice(0, 6).map((category) => (
@@ -391,7 +392,7 @@ export default async function HomePage() {
                 </div>
                 <Button asChild variant="outline" className="mt-7">
                   <Link href="/challenges?kind=daily">
-                    Browse the dailies <ArrowRight className="size-4" />
+                    {t("home.browseDailies")} <ArrowRight className="size-4" />
                   </Link>
                 </Button>
               </div>
@@ -427,12 +428,12 @@ export default async function HomePage() {
           <div className="container-page py-16 lg:py-20">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="eyebrow">From the community</p>
-                <h2 className="section-title mt-2">People doing the thing.</h2>
+                <p className="eyebrow">{t("home.fromCommunity")}</p>
+                <h2 className="section-title mt-2">{t("home.people")}</h2>
               </div>
               <Button asChild variant="ghost">
                 <Link href="/community">
-                  Open the feed <ArrowRight className="size-4" />
+                  {t("home.openFeed")} <ArrowRight className="size-4" />
                 </Link>
               </Button>
             </div>
@@ -461,7 +462,7 @@ export default async function HomePage() {
                       <MessagesSquare className="size-3.5" /> {post.comment_count}
                     </span>
                     <Link href={`/community/${post.id}`} className="ml-auto flex items-center gap-1 hover:text-foreground">
-                      Read <ArrowUpRight className="size-3" />
+                      {t("home.read")} <ArrowUpRight className="size-3" />
                     </Link>
                   </div>
                 </article>
@@ -478,18 +479,17 @@ export default async function HomePage() {
               <div className="pointer-events-none absolute -bottom-24 right-24 size-52 rounded-full border-[24px] border-brand-foreground/10" />
               <div className="relative max-w-2xl">
                 <p className="font-mono text-[10px] font-semibold tracking-[0.18em] uppercase opacity-70">
-                  Next season starts soon
+                  {t("home.cta.kicker")}
                 </p>
                 <h2 className="display-title mt-4 text-[clamp(2.4rem,6vw,4.4rem)]">
-                  Your next month doesn&apos;t have to look like this one.
+                  {t("home.cta.title")}
                 </h2>
                 <p className="mt-5 max-w-lg text-[15px] leading-6 opacity-80">
-                  Join free, pick one mission, and see what happens. You can be private, quiet and
-                  still very much part of it.
+                  {t("home.cta.body")}
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   <Button asChild size="lg" className="bg-brand-foreground text-brand hover:bg-brand-foreground/90">
-                    <Link href="/register">Create your account</Link>
+                    <Link href="/register">{t("common.createAccount")}</Link>
                   </Button>
                   <Button
                     asChild
@@ -497,7 +497,7 @@ export default async function HomePage() {
                     variant="outline"
                     className="border-brand-foreground/25 bg-transparent text-brand-foreground hover:bg-brand-foreground/10 hover:text-brand-foreground"
                   >
-                    <Link href="/challenges">Look around first</Link>
+                    <Link href="/challenges">{t("home.cta.secondary")}</Link>
                   </Button>
                 </div>
               </div>

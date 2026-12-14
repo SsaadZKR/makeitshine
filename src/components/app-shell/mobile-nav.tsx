@@ -8,6 +8,7 @@ import {
   CalendarDays,
   Clock,
   Compass,
+  Lock,
   House,
   LogOut,
   MessagesSquare,
@@ -22,6 +23,7 @@ import { toast } from "sonner";
 
 import { signOutAction } from "@/app/actions/auth";
 import { Brand } from "@/components/brand";
+import { useLanguage } from "@/components/language-provider";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { UserAvatar } from "@/components/user-avatar";
 import { Badge } from "@/components/ui/badge";
@@ -79,10 +81,11 @@ export function MobileNav({
   isDemo: boolean;
 }) {
   const pathname = usePathname();
+  const { t } = useLanguage();
   const [open, setOpen] = React.useState(false);
   const isStaff = viewer?.role === "admin" || viewer?.role === "moderator";
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
-  const moreActive = ["/explore", "/time", "/notifications", "/admin", viewer ? `/profile/${viewer.username}` : "/login"].some(
+  const moreActive = ["/explore", "/time", "/goals", "/notifications", "/admin", viewer ? `/profile/${viewer.username}` : "/login"].some(
     isActive
   );
 
@@ -120,7 +123,7 @@ export function MobileNav({
               )}
             >
               <Icon className="size-[18px]" strokeWidth={active ? 2.2 : 1.8} />
-              <span className="max-w-full truncate">{item.label}</span>
+              <span className="max-w-full truncate">{t(item.label)}</span>
               <span className={cn("h-0.5 w-4 rounded-full", active ? "bg-brand" : "bg-transparent")} />
             </Link>
           );
@@ -135,7 +138,7 @@ export function MobileNav({
               )}
             >
               <MoreHorizontal className="size-[18px]" strokeWidth={moreActive ? 2.2 : 1.8} />
-              More
+              {t("nav.more")}
               <span className={cn("h-0.5 w-4 rounded-full", moreActive ? "bg-brand" : "bg-transparent")} />
             </button>
           </SheetTrigger>
@@ -160,32 +163,39 @@ export function MobileNav({
                   <span className="grid size-12 place-items-center rounded-full bg-muted">
                     <UserRound className="size-5" />
                   </span>
-                  <span className="text-sm font-medium">Sign in to Make it shine</span>
+                  <span className="text-sm font-medium">{t("nav.signIn")} to Make it shine</span>
                 </Link>
               )}
             </SheetHeader>
             <div className="p-3">
-              <p className="eyebrow px-2.5 pb-2">All pages</p>
+              <p className="eyebrow px-2.5 pb-2">{t("nav.allPages")}</p>
               <Link
                 href="/explore"
                 onClick={() => setOpen(false)}
                 className={cn("flex h-11 items-center gap-3 rounded-lg px-2.5 text-[13.5px] font-medium text-muted-foreground hover:bg-muted hover:text-foreground", isActive("/explore") && "bg-sidebar-accent text-foreground")}
               >
-                <Sparkles className="size-[18px]" /> Explore
+                <Sparkles className="size-[18px]" /> {t("nav.explore")}
               </Link>
               <Link
                 href="/time"
                 onClick={() => setOpen(false)}
                 className={cn("flex h-11 items-center gap-3 rounded-lg px-2.5 text-[13.5px] font-medium text-muted-foreground hover:bg-muted hover:text-foreground", isActive("/time") && "bg-sidebar-accent text-foreground")}
               >
-                <Clock className="size-[18px]" /> Daily time
+                <Clock className="size-[18px]" /> {t("nav.dailyTime")}
+              </Link>
+              <Link
+                href="/goals"
+                onClick={() => setOpen(false)}
+                className={cn("flex h-11 items-center gap-3 rounded-lg px-2.5 text-[13.5px] font-medium text-muted-foreground hover:bg-muted hover:text-foreground", isActive("/goals") && "bg-sidebar-accent text-foreground")}
+              >
+                <Lock className="size-[18px]" /> {t("goals.title")}
               </Link>
               <Link
                 href="/notifications"
                 onClick={() => setOpen(false)}
                 className={cn("flex h-11 items-center gap-3 rounded-lg px-2.5 text-[13.5px] font-medium text-muted-foreground hover:bg-muted hover:text-foreground", isActive("/notifications") && "bg-sidebar-accent text-foreground")}
               >
-                <Bell className="size-[18px]" /> Notifications
+                <Bell className="size-[18px]" /> {t("nav.notifications")}
                 {unread > 0 ? (
                   <Badge className="ml-auto h-5 min-w-5 rounded-full bg-brand px-1.5 font-mono text-[10px] text-brand-foreground">
                     {unread}
@@ -197,7 +207,7 @@ export function MobileNav({
                 onClick={() => setOpen(false)}
                 className={cn("flex h-11 items-center gap-3 rounded-lg px-2.5 text-[13.5px] font-medium text-muted-foreground hover:bg-muted hover:text-foreground", isActive(viewer ? `/profile/${viewer.username}` : "/login") && "bg-sidebar-accent text-foreground")}
               >
-                <Settings className="size-[18px]" /> Profile & settings
+                <Settings className="size-[18px]" /> {t("nav.profile")}
               </Link>
               {isStaff ? (
                 <Link
@@ -215,10 +225,10 @@ export function MobileNav({
               ) : (
                 <div className="mt-3 grid grid-cols-2 gap-2 px-1">
                   <Button asChild variant="outline" size="sm">
-                    <Link href="/login" onClick={() => setOpen(false)}>Sign in</Link>
+                    <Link href="/login" onClick={() => setOpen(false)}>{t("nav.signIn")}</Link>
                   </Button>
                   <Button asChild variant="brand" size="sm">
-                    <Link href="/register" onClick={() => setOpen(false)}>Join</Link>
+                    <Link href="/register" onClick={() => setOpen(false)}>{t("nav.join")}</Link>
                   </Button>
                 </div>
               )}

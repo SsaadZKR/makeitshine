@@ -19,6 +19,8 @@ import { UserAvatar } from "@/components/user-avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { getViewer } from "@/lib/auth";
+import { createT } from "@/lib/i18n";
+import { getLang } from "@/lib/server-lang";
 import {
   getActiveSeason,
   getCategories,
@@ -47,6 +49,7 @@ export default async function ExplorePage({
   searchParams: Promise<{ board?: string }>;
 }) {
   const params = await searchParams;
+  const t = createT(await getLang());
   const board = boards.some((b) => b.kind === params.board) ? (params.board as LeaderboardKind) : "consistent";
 
   const [viewer, dailies, proposals, suggestions, categories, leaderboard, season, pulse] = await Promise.all([
@@ -64,8 +67,8 @@ export default async function ExplorePage({
     <div className="space-y-7">
       <PageHeader
         eyebrow="Explore"
-        title="Find a different way in"
-        description="A random daily prompt, a leaderboard for effort, and a say in what we practise next month."
+        title={t("explore.title")}
+        description={t("explore.subtitle")}
         actions={
           season ? (
             <Badge variant="outline" className="gap-1.5 font-mono text-[10px] tracking-wide">
@@ -78,8 +81,8 @@ export default async function ExplorePage({
       <div className="grid gap-6 xl:grid-cols-[1.25fr_1fr]">
         <section className="space-y-4">
           <SectionHeading
-            title="Random daily challenge"
-            description="Small enough to do today. Different every time you ask."
+            title={t("explore.daily")}
+            description={t("explore.daily.body")}
             action={
               <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wide text-muted-foreground">
                 <Dices className="size-3.5" /> {dailies.length} prompts
@@ -92,7 +95,7 @@ export default async function ExplorePage({
         <section className="surface p-5">
           <div className="flex items-center gap-2">
             <Users className="size-4 text-muted-foreground" />
-            <p className="eyebrow">The pulse</p>
+            <p className="eyebrow">{t("explore.pulse")}</p>
           </div>
           <div className="mt-4 grid grid-cols-3 gap-3">
             {[
@@ -118,8 +121,8 @@ export default async function ExplorePage({
       {/* Theme voting */}
       <section>
         <SectionHeading
-          title="Vote for next month's theme"
-          description="Members propose it, members choose it. One vote per person, changeable any time."
+          title={t("explore.theme")}
+          description={t("explore.theme.body")}
           action={
             <span className="font-mono text-[10px] uppercase tracking-wide text-muted-foreground">
               {proposals.length} proposals
@@ -165,15 +168,15 @@ export default async function ExplorePage({
 
         <div className="mt-4 grid gap-4 lg:grid-cols-[1fr_1fr]">
           <div className="surface p-5">
-            <p className="eyebrow">Suggest a theme</p>
-            <h3 className="mt-1.5 font-heading text-[17px] font-medium">What should we work on next?</h3>
+            <p className="eyebrow">{t("explore.propose")}</p>
+            <h3 className="mt-1.5 font-heading text-[17px] font-medium">{t("explore.proposeTitle")}</h3>
             <div className="mt-4">
               {viewer ? <ThemeProposalForm /> : <SignInNote href="/login?next=/explore" />}
             </div>
           </div>
           <div className="surface p-5">
-            <p className="eyebrow">Suggest a challenge</p>
-            <h3 className="mt-1.5 font-heading text-[17px] font-medium">One small mission you&apos;d actually do</h3>
+            <p className="eyebrow">{t("explore.suggest")}</p>
+            <h3 className="mt-1.5 font-heading text-[17px] font-medium">{t("explore.suggestTitle")}</h3>
             <div className="mt-4">
               {viewer ? <SuggestionForm categories={categories} /> : <SignInNote href="/login?next=/explore" />}
             </div>
@@ -184,8 +187,8 @@ export default async function ExplorePage({
       {/* Leaderboard */}
       <section>
         <SectionHeading
-          title="Leaderboards"
-          description="Recognition for showing up, being useful and making things — not for being best."
+          title={t("explore.leaderboards")}
+          description={t("explore.leaderboards.body")}
         />
         <div className="mt-4 grid gap-4 lg:grid-cols-[1.6fr_1fr]">
           <div className="surface p-5">
@@ -221,7 +224,7 @@ export default async function ExplorePage({
               {!leaderboard.length ? <EmptyState icon={Trophy} title="No rankings yet" /> : null}
             </ol>
             <Button asChild variant="ghost" size="sm" className="mt-4 w-full justify-between">
-              <Link href="/leaderboard">Full leaderboard <ArrowUpRight className="size-3.5" /></Link>
+              <Link href="/leaderboard">{t("explore.leaderboard")} <ArrowUpRight className="size-3.5" /></Link>
             </Button>
           </div>
 
@@ -229,7 +232,7 @@ export default async function ExplorePage({
             <div className="surface p-5">
               <div className="flex items-center gap-2">
                 <Lightbulb className="size-4 text-muted-foreground" />
-                <p className="eyebrow">Ideas from members</p>
+                <p className="eyebrow">{t("explore.ideas")}</p>
               </div>
               <ul className="mt-4 space-y-3">
                 {suggestions.map((suggestion) => (
@@ -247,7 +250,7 @@ export default async function ExplorePage({
               </ul>
             </div>
             <div className="rounded-xl border border-dashed border-border p-4">
-              <p className="eyebrow">Categories</p>
+              <p className="eyebrow">{t("explore.categories")}</p>
               <div className="mt-3 flex flex-wrap gap-1.5">
                 {categories.map((category) => (
                   <Link

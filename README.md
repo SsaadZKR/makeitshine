@@ -26,6 +26,7 @@ What you can explore in demo mode:
 - **Today** (`/dashboard`) — current mission, season map, dailies and progress.
 - **Daily check-in** (`/tracker`) — a 30-day grid for the active season: tick each day you did the practice, add a note, and see the month fill in.
 - **Daily time** (`/time`) — a simple day planner: add, edit and remove time blocks for any date, with notes and a total planned time.
+- **Private goals** (`/goals`) — month and year goals plus a monthly photo vision board. Protected by a passphrase you set; goals and photos are encrypted in your browser before upload and only ciphertext is stored. There is no password recovery.
 - **The story** (`/story`) — a three-minute branching introduction to the practice, with save/resume, backlog, skip, auto and three unlockable endings. Progress is stored on the device only.
 - **Challenges** (`/challenges`, `/challenges/[slug]`) — monthly, weekly, daily
   and standalone challenges with instructions, reflections and a duo invite.
@@ -51,7 +52,8 @@ What you can explore in demo mode:
    If you already ran setup before the check-in tables were added, paste
    `supabase/apply-check-ins.sql` into the SQL editor once. It adds both
    `check_ins` and `daily_checkins` without touching your existing content. For the day planner, also paste
-   `supabase/add-daily-time-blocks.sql` once.
+   `supabase/add-daily-time-blocks.sql` once, and
+   `supabase/add-private-goals.sql` once for the encrypted vault.
 
 2. Copy the environment template and fill in your project values:
 

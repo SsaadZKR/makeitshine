@@ -7,6 +7,7 @@ import {
   CalendarDays,
   Clock,
   Compass,
+  Lock,
   House,
   MessagesSquare,
   Settings,
@@ -16,6 +17,7 @@ import {
 } from "lucide-react";
 
 import { Brand } from "@/components/brand";
+import { useLanguage } from "@/components/language-provider";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { UserAvatar } from "@/components/user-avatar";
 import { Badge } from "@/components/ui/badge";
@@ -26,6 +28,7 @@ const icons = {
   house: House,
   calendar: CalendarDays,
   clock: Clock,
+  lock: Lock,
   compass: Compass,
   sparkles: Sparkles,
   "messages-square": MessagesSquare,
@@ -50,6 +53,7 @@ export function Sidebar({
   week: { number: number; title: string; href: string; days: number } | null;
 }) {
   const pathname = usePathname();
+  const { t } = useLanguage();
   const isStaff = viewer?.role === "admin" || viewer?.role === "moderator";
 
   return (
@@ -59,7 +63,7 @@ export function Sidebar({
       </div>
 
       <nav aria-label="Main" className="flex-1 px-3">
-        <p className="eyebrow px-2 pb-2">Practice</p>
+        <p className="eyebrow px-2 pb-2">{t("nav.practice")}</p>
         <ul className="space-y-0.5">
           {navItems.map((item) => {
             const Icon = icons[item.icon];
@@ -80,7 +84,7 @@ export function Sidebar({
                     )}
                     strokeWidth={1.8}
                   />
-                  {item.label}
+                  {t(item.label)}
                   {active ? <span className="ml-auto size-1.5 rounded-full bg-brand" /> : null}
                 </Link>
               </li>
@@ -88,7 +92,7 @@ export function Sidebar({
           })}
         </ul>
 
-        <p className="eyebrow px-2 pt-6 pb-2">You</p>
+        <p className="eyebrow px-2 pt-6 pb-2">{t("nav.you")}</p>
         <ul className="space-y-0.5">
           <li>
             <Link
@@ -99,7 +103,7 @@ export function Sidebar({
               )}
             >
               <Bell className="size-[18px]" strokeWidth={1.8} />
-              Notifications
+              {t("nav.notifications")}
               {unread > 0 ? (
                 <Badge className="ml-auto h-5 min-w-5 rounded-full bg-brand px-1.5 font-mono text-[10px] text-brand-foreground">
                   {unread > 9 ? "9+" : unread}
@@ -116,7 +120,7 @@ export function Sidebar({
               )}
             >
               <Settings className="size-[18px]" strokeWidth={1.8} />
-              Profile & settings
+              {t("nav.profile")}
             </Link>
           </li>
           {isStaff ? (
@@ -129,7 +133,7 @@ export function Sidebar({
                 )}
               >
                 <Shield className="size-[18px]" strokeWidth={1.8} />
-                Admin
+                {t("nav.admin")}
               </Link>
             </li>
           ) : null}
@@ -143,7 +147,7 @@ export function Sidebar({
             className="block surface p-3.5 transition-colors hover:border-foreground/20"
           >
             <div className="flex items-center justify-between">
-              <span className="eyebrow">This week</span>
+              <span className="eyebrow">{t("nav.thisWeek")}</span>
               <span className="font-mono text-[10px] text-muted-foreground">{week.days}d left</span>
             </div>
             <p className="mt-2 flex items-baseline gap-1.5 font-heading text-[15px] font-medium">

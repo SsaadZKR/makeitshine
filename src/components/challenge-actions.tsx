@@ -7,6 +7,7 @@ import { Check, Loader2, Play, RotateCcw } from "lucide-react";
 import { toast } from "sonner";
 
 import { setChallengeStatusAction } from "@/app/actions/challenges";
+import { useLanguage } from "@/components/language-provider";
 import { Button } from "@/components/ui/button";
 import type { ParticipationStatus } from "@/lib/types";
 
@@ -24,6 +25,7 @@ export function ChallengeActions({
   size?: "default" | "lg" | "sm";
 }) {
   const router = useRouter();
+  const { t } = useLanguage();
   const [pending, startTransition] = React.useTransition();
 
   const run = (next: "in_progress" | "completed" | "not_started") => {
@@ -42,11 +44,11 @@ export function ChallengeActions({
     return (
       <div className="flex flex-wrap items-center gap-2">
         <span className="inline-flex h-10 items-center gap-2 rounded-lg border border-success/25 bg-success/5 px-3.5 text-[13px] font-medium text-success">
-          <Check className="size-4" /> Completed
+          <Check className="size-4" /> {t("common.completed")}
         </span>
         {reflectionHref ? (
           <Button asChild variant="outline" size={size}>
-            <Link href={reflectionHref}>Write reflection</Link>
+            <Link href={reflectionHref}>{t("challenge.writeReflection")}</Link>
           </Button>
         ) : null}
         <Button
@@ -58,7 +60,7 @@ export function ChallengeActions({
           title="Move back to in progress"
         >
           {pending ? <Loader2 className="size-4 animate-spin" /> : <RotateCcw className="size-4" />}
-          Undo
+          {t("common.undo")}
         </Button>
       </div>
     );
@@ -69,7 +71,7 @@ export function ChallengeActions({
       {status !== "in_progress" ? (
         <Button type="button" size={size} disabled={pending} onClick={() => run("in_progress")}>
           {pending ? <Loader2 className="size-4 animate-spin" /> : <Play className="size-4" />}
-          Start mission
+          {t("challenge.start")}
         </Button>
       ) : null}
       <Button
@@ -80,11 +82,11 @@ export function ChallengeActions({
         onClick={() => run("completed")}
       >
         {pending ? <Loader2 className="size-4 animate-spin" /> : <Check className="size-4" />}
-        Mark complete
+        {t("challenge.complete")}
       </Button>
       {reflectionHref ? (
         <Button asChild variant="outline" size={size}>
-          <Link href={reflectionHref}>Reflect</Link>
+          <Link href={reflectionHref}>{t("challenge.reflect")}</Link>
         </Button>
       ) : null}
     </div>

@@ -6,11 +6,14 @@ import { PageHeader } from "@/components/page-header";
 import { ProfileForm } from "@/components/profile/profile-form";
 import { Badge } from "@/components/ui/badge";
 import { getViewer } from "@/lib/auth";
+import { createT } from "@/lib/i18n";
+import { getLang } from "@/lib/server-lang";
 import { formatDate } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
 export default async function SettingsPage() {
+  const t = createT(await getLang());
   const viewer = await getViewer();
   if (!viewer) redirect("/login?next=/settings");
 
@@ -18,8 +21,8 @@ export default async function SettingsPage() {
     <div className="mx-auto max-w-3xl space-y-6">
       <PageHeader
         eyebrow="Settings"
-        title="Your profile"
-        description="The basics: how you appear, what you share, and what stays yours."
+        title={t("settings.title")}
+        description={t("settings.subtitle")}
         actions={
           <Badge variant="outline" className="gap-1.5 font-mono text-[10px] tracking-wide">
             <ShieldCheck className="size-3.5" /> {viewer.profile.role}
@@ -42,14 +45,14 @@ export default async function SettingsPage() {
       </section>
 
       <section className="surface p-5">
-        <p className="eyebrow">Account</p>
+        <p className="eyebrow">{t("settings.account")}</p>
         <dl className="mt-4 grid gap-4 sm:grid-cols-2">
           <div>
-            <dt className="font-mono text-[10px] uppercase tracking-wide text-muted-foreground">Email</dt>
+            <dt className="font-mono text-[10px] uppercase tracking-wide text-muted-foreground">{t("settings.email")}</dt>
             <dd className="mt-1 text-[13px]">{viewer.email ?? "Not set"}</dd>
           </div>
           <div>
-            <dt className="font-mono text-[10px] uppercase tracking-wide text-muted-foreground">Member since</dt>
+            <dt className="font-mono text-[10px] uppercase tracking-wide text-muted-foreground">{t("settings.memberSince")}</dt>
             <dd className="mt-1 text-[13px]">{formatDate(viewer.profile.created_at, { day: "numeric", month: "long", year: "numeric" })}</dd>
           </div>
         </dl>

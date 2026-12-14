@@ -7,21 +7,22 @@ export const siteConfig = {
 };
 
 export const navItems = [
-  { href: "/dashboard", label: "Today", icon: "house" },
-  { href: "/tracker", label: "Daily check-in", icon: "calendar" },
-  { href: "/time", label: "Daily time", icon: "clock" },
-  { href: "/challenges", label: "Challenges", icon: "compass" },
-  { href: "/explore", label: "Explore", icon: "sparkles" },
-  { href: "/community", label: "Community", icon: "messages-square" },
-  { href: "/leaderboard", label: "Leaderboard", icon: "trophy" },
+  { href: "/dashboard", label: "nav.today", icon: "house" },
+  { href: "/tracker", label: "nav.dailyCheckIn", icon: "calendar" },
+  { href: "/time", label: "nav.dailyTime", icon: "clock" },
+  { href: "/goals", label: "goals.title", icon: "lock" },
+  { href: "/challenges", label: "nav.challenges", icon: "compass" },
+  { href: "/explore", label: "nav.explore", icon: "sparkles" },
+  { href: "/community", label: "nav.community", icon: "messages-square" },
+  { href: "/leaderboard", label: "nav.leaderboard", icon: "trophy" },
 ] as const;
 
 export const mobileNavItems = [
-  { href: "/dashboard", label: "Today", icon: "house" },
-  { href: "/tracker", label: "Check-in", icon: "calendar" },
-  { href: "/challenges", label: "Challenges", icon: "compass" },
-  { href: "/community", label: "Community", icon: "messages-square" },
-  { href: "/leaderboard", label: "Leaders", icon: "trophy" },
+  { href: "/dashboard", label: "nav.today", icon: "house" },
+  { href: "/tracker", label: "nav.dailyCheckInShort", icon: "calendar" },
+  { href: "/challenges", label: "nav.challenges", icon: "compass" },
+  { href: "/community", label: "nav.community", icon: "messages-square" },
+  { href: "/leaderboard", label: "nav.leaderboardShort", icon: "trophy" },
 ] as const;
 
 export const categoryAccents: Record<string, string> = {

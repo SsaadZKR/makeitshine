@@ -37,6 +37,8 @@ import {
   getViewerAchievements,
 } from "@/lib/data";
 import { getViewer } from "@/lib/auth";
+import { createT } from "@/lib/i18n";
+import { getLang } from "@/lib/server-lang";
 import { categoryAccent, difficultyLabel } from "@/lib/site";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { cn, formatDate, pluralize } from "@/lib/utils";
@@ -51,6 +53,7 @@ function greeting() {
 }
 
 export default async function DashboardPage() {
+  const t = createT(await getLang());
   const viewer = await getViewer();
   if (!viewer) redirect("/login?next=/dashboard");
 
@@ -97,13 +100,13 @@ export default async function DashboardPage() {
           <>
             <Button asChild variant="outline" size="sm">
               <Link href="/challenges">
-                Browse challenges <Compass className="size-4" />
+                {t("dash.browse")} <Compass className="size-4" />
               </Link>
             </Button>
             {openMission ? (
               <Button asChild size="sm" variant="brand">
                 <Link href={`/challenges/${openMission.slug}`}>
-                  Open this week <ArrowRight className="size-4" />
+                  {t("dash.openWeek")} <ArrowRight className="size-4" />
                 </Link>
               </Button>
             ) : null}
@@ -246,12 +249,12 @@ export default async function DashboardPage() {
           {/* Daily minis */}
           <section>
             <SectionHeading
-              title="Daily minis"
-              description="Optional, short, and genuinely doable on a Tuesday."
+              title={t("dash.daily")}
+              description={t("home.daily.body")}
               action={
                 <Button asChild variant="ghost" size="sm">
                   <Link href="/challenges?kind=daily">
-                    All dailies <ArrowRight className="size-3.5" />
+                    {t("dash.allDailies")} <ArrowRight className="size-3.5" />
                   </Link>
                 </Button>
               }
@@ -288,12 +291,12 @@ export default async function DashboardPage() {
           {/* Community */}
           <section>
             <SectionHeading
-              title="From the community"
-              description="Work in progress, not highlights."
+              title={t("dash.community")}
+              description={t("community.subtitle")}
               action={
                 <Button asChild variant="ghost" size="sm">
                   <Link href="/community">
-                    The feed <ArrowRight className="size-3.5" />
+                    {t("dash.feed")} <ArrowRight className="size-3.5" />
                   </Link>
                 </Button>
               }
@@ -339,11 +342,11 @@ export default async function DashboardPage() {
           {/* Reflection */}
           <section className="surface p-5">
             <div className="flex items-center justify-between">
-              <p className="eyebrow">Reflection</p>
+              <p className="eyebrow">{t("dash.reflection")}</p>
               {latestReflection ? (
                 <Badge variant="outline" className="gap-1 font-mono text-[9px] uppercase tracking-wide">
                   {latestReflection.is_public ? <Sparkles className="size-2.5" /> : <Lock className="size-2.5" />}
-                  {latestReflection.is_public ? "Shared" : "Private"}
+                  {latestReflection.is_public ? t("common.shared") : t("common.private")}
                 </Badge>
               ) : null}
             </div>
@@ -361,7 +364,7 @@ export default async function DashboardPage() {
                   </span>
                   {openMission ? (
                     <Button asChild variant="outline" size="sm">
-                      <Link href={`/challenges/${openMission.slug}#reflection`}>Write another</Link>
+                      <Link href={`/challenges/${openMission.slug}#reflection`}>{t("dash.writeAnother")}</Link>
                     </Button>
                   ) : null}
                 </div>
@@ -373,7 +376,7 @@ export default async function DashboardPage() {
                 </p>
                 {openMission ? (
                   <Button asChild variant="brand" size="sm" className="mt-4 w-full">
-                    <Link href={`/challenges/${openMission.slug}#reflection`}>Write this week&apos;s reflection</Link>
+                    <Link href={`/challenges/${openMission.slug}#reflection`}>{t("dash.writeReflection")}</Link>
                   </Button>
                 ) : null}
               </>
@@ -383,7 +386,7 @@ export default async function DashboardPage() {
           {/* Achievements */}
           <section className="surface p-5">
             <div className="flex items-center justify-between">
-              <p className="eyebrow">Achievements</p>
+              <p className="eyebrow">{t("dash.achievements")}</p>
               <span className="font-mono text-[9.5px] text-muted-foreground">{achievements.length} earned</span>
             </div>
             {achievements.length ? (
@@ -407,7 +410,7 @@ export default async function DashboardPage() {
             )}
             <Button asChild variant="ghost" size="sm" className="mt-3 w-full justify-between">
               <Link href={`/profile/${viewer.profile.username}`}>
-                See all progress <ArrowRight className="size-3.5" />
+                {t("dash.allProgress")} <ArrowRight className="size-3.5" />
               </Link>
             </Button>
           </section>
@@ -415,7 +418,7 @@ export default async function DashboardPage() {
           {/* Saved */}
           <section className="surface p-5">
             <div className="flex items-center justify-between">
-              <p className="eyebrow">Saved for later</p>
+              <p className="eyebrow">{t("dash.saved")}</p>
               <Bookmark className="size-3.5 text-muted-foreground" />
             </div>
             {saved.length ? (
@@ -447,8 +450,7 @@ export default async function DashboardPage() {
           </section>
 
           <p className="px-1 text-[11px] leading-5 text-muted-foreground">
-            {pluralize(completedCount, "mission")} completed. No streak to protect — come back
-            whenever you can.
+            {pluralize(completedCount, "mission")}. {t("dash.noStreak")}
             {!isSupabaseConfigured ? " Demo data shown." : ""}
           </p>
         </div>

@@ -4,6 +4,8 @@ import { DayPlanner } from "@/components/time/day-planner";
 import { PageHeader } from "@/components/page-header";
 import { getViewer } from "@/lib/auth";
 import { getTimeBlocks } from "@/lib/data";
+import { createT } from "@/lib/i18n";
+import { getLang } from "@/lib/server-lang";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { isDateKey, todayKey } from "@/lib/utils";
 import { redirect } from "next/navigation";
@@ -16,6 +18,7 @@ export default async function TimePage({
   searchParams: Promise<{ date?: string }>;
 }) {
   const params = await searchParams;
+  const t = createT(await getLang());
   const viewer = await getViewer();
   if (!viewer) redirect("/login?next=/time");
 
@@ -26,8 +29,8 @@ export default async function TimePage({
     <div className="space-y-6">
       <PageHeader
         eyebrow="Daily time"
-        title="Plan the day, gently"
-        description="A few blocks to give the hours a shape. Nothing here is a promise you have to keep perfectly."
+        title={t("time.title")}
+        description={t("time.subtitle")}
         actions={
           <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wide text-muted-foreground">
             <Clock className="size-3.5" /> {blocks.length} blocks

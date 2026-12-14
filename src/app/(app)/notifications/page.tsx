@@ -26,6 +26,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { getViewer } from "@/lib/auth";
 import { getAnnouncements, getDuoInvitations, getNotifications } from "@/lib/data";
+import { createT } from "@/lib/i18n";
+import { getLang } from "@/lib/server-lang";
 import type { NotificationType } from "@/lib/types";
 import { cn, formatDate } from "@/lib/utils";
 
@@ -42,6 +44,7 @@ const typeIcons: Record<NotificationType, typeof Bell> = {
 };
 
 export default async function NotificationsPage() {
+  const t = createT(await getLang());
   const [viewer, notifications, invitations, announcements] = await Promise.all([
     getViewer(),
     getNotifications(),
@@ -56,12 +59,12 @@ export default async function NotificationsPage() {
     <div className="space-y-6">
       <PageHeader
         eyebrow="Notifications"
-        title="Things worth coming back to"
-        description="Mission reminders, replies, invitations and the occasional nudge. Nothing is urgent here."
+        title={t("notifications.title")}
+        description={t("notifications.subtitle")}
         actions={
           unread > 0 ? (
             <ActionButton action={markAllNotificationsReadAction} variant="outline" size="sm" className="gap-1.5">
-              <CheckCheck className="size-3.5" /> Mark all read
+              <CheckCheck className="size-3.5" /> {t("notifications.markAll")}
             </ActionButton>
           ) : null
         }
@@ -70,7 +73,7 @@ export default async function NotificationsPage() {
       {!viewer ? (
         <EmptyState
           icon={Bell}
-          title="Sign in to see your notifications"
+          title={t("notifications.signIn")}
           description="Your updates, invitations and reminders live here once you have an account."
           action={
             <Button asChild size="sm" variant="brand">
@@ -83,7 +86,7 @@ export default async function NotificationsPage() {
           <div className="space-y-3">
             <div className="flex items-center justify-between">
               <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
-                {unread ? `${unread} unread` : "All caught up"}
+                {unread ? `${unread} ${t("notifications.unread")}` : t("notifications.caughtUp")}
               </p>
             </div>
             {notifications.map((notification) => {
@@ -124,7 +127,7 @@ export default async function NotificationsPage() {
                           size="xs"
                           className="gap-1 text-muted-foreground"
                         >
-                          <Check className="size-3" /> Mark read
+                          <Check className="size-3" /> {t("notifications.markRead")}
                         </ActionButton>
                       ) : null}
                     </div>
@@ -139,7 +142,7 @@ export default async function NotificationsPage() {
 
           <div className="space-y-5">
             <section className="surface p-5">
-              <SectionHeading title="Duo invitations" description="Someone wants to do a mission alongside you." />
+              <SectionHeading title={t("notifications.duo")} description={t("notifications.duo.body")} />
               <div className="mt-4 space-y-3">
                 {invitations.map((invitation) => (
                   <div key={invitation.id} className="rounded-lg border border-border p-3.5">
@@ -176,7 +179,7 @@ export default async function NotificationsPage() {
                           variant="brand"
                           className="gap-1"
                         >
-                          <Check className="size-3" /> Accept
+                          <Check className="size-3" /> {t("notifications.accept")}
                         </ActionButton>
                         <ActionButton
                           action={respondDuoAction}
@@ -185,7 +188,7 @@ export default async function NotificationsPage() {
                           variant="outline"
                           className="gap-1"
                         >
-                          <X className="size-3" /> Decline
+                          <X className="size-3" /> {t("notifications.decline")}
                         </ActionButton>
                       </div>
                     ) : null}
@@ -205,7 +208,7 @@ export default async function NotificationsPage() {
             </section>
 
             <section className="surface p-5">
-              <p className="eyebrow">Announcements</p>
+              <p className="eyebrow">{t("notifications.announcements")}</p>
               <div className="mt-4 space-y-4">
                 {announcements.slice(0, 4).map((announcement) => (
                   <div key={announcement.id} className="border-l-2 border-brand-line pl-3">

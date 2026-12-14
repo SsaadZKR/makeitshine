@@ -6,12 +6,15 @@ import { PageHeader } from "@/components/page-header";
 import { DailyCheckInTracker } from "@/components/tracker/daily-check-in";
 import { getViewer } from "@/lib/auth";
 import { getActiveSeason, getDailyCheckIns } from "@/lib/data";
+import { createT } from "@/lib/i18n";
+import { getLang } from "@/lib/server-lang";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { eachDayKey, formatDateRange } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
 export default async function TrackerPage() {
+  const t = createT(await getLang());
   const viewer = await getViewer();
   if (!viewer) redirect("/login?next=/tracker");
 
@@ -20,11 +23,11 @@ export default async function TrackerPage() {
     return (
       <div className="space-y-6">
         <PageHeader
-          eyebrow="Daily check-in"
-          title="Nothing to mark yet."
-          description="A new season is being written. Your daily tracker will appear here when it starts."
+          eyebrow={t("tracker.title")}
+          title={t("tracker.emptyTitle")}
+          description={t("tracker.emptyBody")}
         />
-        <EmptyState icon={CalendarDays} title="Between seasons" description="Come back when the next one opens." />
+        <EmptyState icon={CalendarDays} title={t("tracker.between")} description={t("tracker.emptyBody")} />
       </div>
     );
   }
@@ -37,8 +40,8 @@ export default async function TrackerPage() {
   return (
     <div className="space-y-7">
       <PageHeader
-        eyebrow="Daily check-in"
-        title="Fajr, on time. One day at a time."
+        eyebrow={t("tracker.title")}
+        title={t("tracker.headline")}
         description={
           <>
             {season.name} · {formatDateRange(season.start_date, season.end_date)}. A quiet record of

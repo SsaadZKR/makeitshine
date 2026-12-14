@@ -29,6 +29,8 @@ import { UserAvatar } from "@/components/user-avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { getViewer } from "@/lib/auth";
+import { createT } from "@/lib/i18n";
+import { getLang } from "@/lib/server-lang";
 import {
   getActiveSeason,
   getChallengeBySlug,
@@ -53,6 +55,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function ChallengeDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  const t = createT(await getLang());
   const challenge = await getChallengeBySlug(slug);
   if (!challenge) notFound();
 
@@ -82,7 +85,7 @@ export default async function ChallengeDetailPage({ params }: { params: Promise<
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Button asChild variant="ghost" size="sm" className="gap-1.5 pl-0">
           <Link href="/challenges">
-            <ArrowLeft className="size-3.5" /> All challenges
+            <ArrowLeft className="size-3.5" /> {t("challenge.all")}
           </Link>
         </Button>
         <ActionButton
@@ -93,7 +96,7 @@ export default async function ChallengeDetailPage({ params }: { params: Promise<
           className="gap-1.5"
         >
           <Bookmark className={cn("size-3.5", saved && "fill-current")} />
-          {saved ? "Saved" : "Save for later"}
+          {saved ? t("challenge.saved") : t("challenge.save")}
         </ActionButton>
       </div>
 
@@ -140,7 +143,7 @@ export default async function ChallengeDetailPage({ params }: { params: Promise<
             ))}
             <span className="ml-auto flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wide text-muted-foreground">
               <span className={cn("size-1.5 rounded-full", isOpen ? "bg-success" : "bg-muted-foreground")} />
-              {isOpen ? "Open now" : "Not currently open"}
+              {isOpen ? t("challenge.open") : t("challenge.closed")}
             </span>
           </div>
 
@@ -166,8 +169,8 @@ export default async function ChallengeDetailPage({ params }: { params: Promise<
           <section className="surface p-6 sm:p-7">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="eyebrow">The mission</p>
-                <h2 className="mt-1.5 font-heading text-[19px] font-medium tracking-[-0.025em]">How to do it</h2>
+                <p className="eyebrow">{t("challenge.mission")}</p>
+                <h2 className="mt-1.5 font-heading text-[19px] font-medium tracking-[-0.025em]">{t("challenge.how")}</h2>
               </div>
               {status === "completed" ? (
                 <span className="inline-flex h-9 items-center gap-2 rounded-lg border border-success/25 bg-success/5 px-3 text-[12.5px] font-medium text-success">
@@ -183,7 +186,7 @@ export default async function ChallengeDetailPage({ params }: { params: Promise<
               ))}
             </div>
             <div className="mt-7 border-t border-border pt-6">
-              <p className="eyebrow">Your progress</p>
+              <p className="eyebrow">{t("challenge.yourProgress")}</p>
               <div className="mt-3">
                 <ChallengeActions
                   challengeId={challenge.id}
@@ -209,7 +212,7 @@ export default async function ChallengeDetailPage({ params }: { params: Promise<
 
           {challenge.kind === "weekly" && missions.length ? (
             <section className="surface p-5 sm:p-6">
-              <p className="eyebrow">Season map</p>
+              <p className="eyebrow">{t("challenge.seasonMap")}</p>
               <h2 className="mt-1.5 font-heading text-[18px] font-medium">Four weeks, one direction</h2>
               <ol className="mt-4 grid gap-2 sm:grid-cols-2">
                 {missions.map((mission) => (
@@ -239,9 +242,9 @@ export default async function ChallengeDetailPage({ params }: { params: Promise<
           <section id="reflection" className="scroll-mt-20 surface p-6 sm:p-7">
             <div className="flex items-center gap-2">
               <PenLine className="size-4 text-muted-foreground" />
-              <p className="eyebrow">Reflection</p>
+              <p className="eyebrow">{t("challenge.reflection")}</p>
             </div>
-            <h2 className="mt-1.5 font-heading text-[19px] font-medium tracking-[-0.025em]">What actually happened?</h2>
+            <h2 className="mt-1.5 font-heading text-[19px] font-medium tracking-[-0.025em]">{t("challenge.whatHappened")}</h2>
             <p className="mt-1.5 text-[12.5px] leading-5 text-muted-foreground">
               Four prompts, twenty minutes. Private by default — you decide what to share.
             </p>
@@ -267,7 +270,7 @@ export default async function ChallengeDetailPage({ params }: { params: Promise<
 
           {publicReflections.length ? (
             <section>
-              <p className="eyebrow">Shared by the community</p>
+              <p className="eyebrow">{t("challenge.shared")}</p>
               <div className="mt-3 space-y-3">
                 {publicReflections.map((reflection) => (
                   <article key={reflection.id} className="surface p-5">
@@ -312,7 +315,7 @@ export default async function ChallengeDetailPage({ params }: { params: Promise<
           {posts.length ? (
             <section>
               <div className="mb-3 flex items-center justify-between">
-                <p className="eyebrow">Progress reports</p>
+                <p className="eyebrow">{t("challenge.reports")}</p>
                 <Link href="/community" className="link-quiet text-[11px]">
                   Open feed
                 </Link>
@@ -326,7 +329,7 @@ export default async function ChallengeDetailPage({ params }: { params: Promise<
           ) : (
             <EmptyState
               icon={MessagesSquare}
-              title="No reports yet"
+              title={t("challenge.noReports")}
               description="Be the first to share what this mission actually felt like."
             />
           )}
@@ -334,9 +337,9 @@ export default async function ChallengeDetailPage({ params }: { params: Promise<
           <section className="surface p-5">
             <div className="flex items-center gap-2">
               <Users className="size-4 text-muted-foreground" />
-              <p className="eyebrow">Do it with someone</p>
+              <p className="eyebrow">{t("challenge.duo")}</p>
             </div>
-            <h2 className="mt-1.5 font-heading text-[17px] font-medium">Invite a duo</h2>
+            <h2 className="mt-1.5 font-heading text-[17px] font-medium">{t("challenge.invite")}</h2>
             <p className="mt-1.5 text-[12px] leading-5 text-muted-foreground">
               Same mission, another human. Accountability without the performance.
             </p>

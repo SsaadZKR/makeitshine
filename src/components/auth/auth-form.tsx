@@ -5,12 +5,14 @@ import Link from "next/link";
 import { AlertCircle, ArrowRight, CheckCircle2 } from "lucide-react";
 
 import { signInAction, signUpAction, type AuthState } from "@/app/actions/auth";
+import { useLanguage } from "@/components/language-provider";
 import { SubmitButton } from "@/components/submit-button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
 export function AuthForm({ mode, next }: { mode: "login" | "register"; next?: string }) {
   const action = mode === "login" ? signInAction : signUpAction;
+  const { t } = useLanguage();
   const [state, formAction] = React.useActionState<AuthState, FormData>(action, null);
 
   return (
@@ -20,7 +22,7 @@ export function AuthForm({ mode, next }: { mode: "login" | "register"; next?: st
       {mode === "register" ? (
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-1.5">
-            <Label htmlFor="displayName">Name</Label>
+            <Label htmlFor="displayName">{t("auth.displayName")}</Label>
             <Input
               id="displayName"
               name="displayName"
@@ -32,7 +34,7 @@ export function AuthForm({ mode, next }: { mode: "login" | "register"; next?: st
             />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="username">Username</Label>
+            <Label htmlFor="username">{t("auth.username")}</Label>
             <Input
               id="username"
               name="username"
@@ -49,7 +51,7 @@ export function AuthForm({ mode, next }: { mode: "login" | "register"; next?: st
       ) : null}
 
       <div className="space-y-1.5">
-        <Label htmlFor="email">Email</Label>
+        <Label htmlFor="email">{t("auth.email")}</Label>
         <Input
           id="email"
           name="email"
@@ -62,7 +64,7 @@ export function AuthForm({ mode, next }: { mode: "login" | "register"; next?: st
 
       <div className="space-y-1.5">
         <div className="flex items-center justify-between">
-          <Label htmlFor="password">Password</Label>
+          <Label htmlFor="password">{t("auth.password")}</Label>
           {mode === "login" ? (
             <span className="text-[11px] text-muted-foreground">Minimum 8 characters to join</span>
           ) : null}
@@ -94,25 +96,19 @@ export function AuthForm({ mode, next }: { mode: "login" | "register"; next?: st
       ) : null}
 
       <SubmitButton variant="brand" size="lg" className="w-full" pendingLabel={mode === "login" ? "Signing in…" : "Creating account…"}>
-        {mode === "login" ? "Sign in" : "Create account"}
+        {mode === "login" ? t("auth.signIn") : t("auth.register")}
         <ArrowRight className="size-4" />
       </SubmitButton>
 
       <p className="text-center text-[12.5px] text-muted-foreground">
         {mode === "login" ? (
-          <>
-            New here?{" "}
-            <Link href="/register" className="font-medium text-foreground underline underline-offset-4">
-              Create an account
-            </Link>
-          </>
+          <Link href="/register" className="font-medium text-foreground underline underline-offset-4">
+            {t("auth.noAccount")}
+          </Link>
         ) : (
-          <>
-            Already a member?{" "}
-            <Link href="/login" className="font-medium text-foreground underline underline-offset-4">
-              Sign in
-            </Link>
-          </>
+          <Link href="/login" className="font-medium text-foreground underline underline-offset-4">
+            {t("auth.haveAccount")}
+          </Link>
         )}
       </p>
 

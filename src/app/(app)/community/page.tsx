@@ -9,6 +9,8 @@ import { UserAvatar } from "@/components/user-avatar";
 import { Button } from "@/components/ui/button";
 import { getViewer } from "@/lib/auth";
 import { getAnnouncements, getChallenges, getCurrentWeek, getFeed, getLeaderboard } from "@/lib/data";
+import { createT } from "@/lib/i18n";
+import { getLang } from "@/lib/server-lang";
 import { formatDate } from "@/lib/utils";
 import { filterChipClass } from "@/components/filter-chip";
 
@@ -20,6 +22,7 @@ export default async function CommunityPage({
   searchParams: Promise<{ challenge?: string }>;
 }) {
   const params = await searchParams;
+  const t = createT(await getLang());
   const [viewer, posts, challenges, announcements, helpful, current] = await Promise.all([
     getViewer(),
     getFeed({ limit: 30, challengeId: params.challenge || undefined }),
@@ -36,13 +39,13 @@ export default async function CommunityPage({
     <div className="space-y-6">
       <PageHeader
         eyebrow="The community"
-        title="Work in progress"
-        description="The feed is for what you actually did, what was hard, and what you'd do differently. Not a highlight reel."
+        title={t("community.title")}
+        description={t("community.subtitle")}
         actions={
           current.challenge ? (
             <Button asChild variant="outline" size="sm">
               <Link href={`/challenges/${current.challenge.slug}`}>
-                <Sparkles className="size-3.5" /> This week&apos;s mission
+                <Sparkles className="size-3.5" /> {t("community.thisWeek")}
               </Link>
             </Button>
           ) : null
@@ -69,7 +72,7 @@ export default async function CommunityPage({
           href={hrefFor()}
           className={filterChipClass(!params.challenge)}
         >
-          Everything
+          {t("community.everything")}
         </Link>
         {current.missions.map((mission) => (
           <Link
@@ -112,7 +115,7 @@ export default async function CommunityPage({
 
         <div className="space-y-5">
           <section className="surface p-5">
-            <SectionHeading title="Most helpful" description="People whose specifics helped someone else." />
+            <SectionHeading title={t("community.helpful")} description={t("community.shareWell")} />
             <ul className="mt-4 space-y-3">
               {helpful.map((entry, index) => (
                 <li key={entry.user_id} className="flex items-center gap-3">
@@ -129,14 +132,14 @@ export default async function CommunityPage({
             </ul>
             <Button asChild variant="ghost" size="sm" className="mt-4 w-full justify-between">
               <Link href="/leaderboard">
-                Full leaderboard <ArrowRight className="size-3.5" />
+                {t("community.leaderboard")} <ArrowRight className="size-3.5" />
               </Link>
             </Button>
           </section>
 
           {announcements.length ? (
             <section className="surface p-5">
-              <p className="eyebrow">Notes from the team</p>
+              <p className="eyebrow">{t("community.notes")}</p>
               <div className="mt-4 space-y-4">
                 {announcements.slice(0, 3).map((announcement) => (
                   <div key={announcement.id} className="border-l-2 border-brand-line pl-3">
@@ -152,7 +155,7 @@ export default async function CommunityPage({
           ) : null}
 
           <section className="rounded-xl border border-dashed border-border p-5">
-            <p className="eyebrow">How to share well</p>
+            <p className="eyebrow">{t("community.shareWell")}</p>
             <ul className="mt-3 space-y-2 text-[12px] leading-5 text-muted-foreground">
               <li>· Specifics beat summaries. Name the place, the person, the moment.</li>
               <li>· Difficulties are welcome. They help the next person start.</li>

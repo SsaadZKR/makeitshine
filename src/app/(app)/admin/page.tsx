@@ -42,6 +42,8 @@ import { UserAvatar } from "@/components/user-avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { getViewer, isStaff } from "@/lib/auth";
+import { createT } from "@/lib/i18n";
+import { getLang } from "@/lib/server-lang";
 import {
   getAllProfiles,
   getAnnouncements,
@@ -58,18 +60,19 @@ import { cn, formatDate } from "@/lib/utils";
 export const dynamic = "force-dynamic";
 
 const tabs = [
-  { value: "overview", label: "Overview", icon: BarChart3 },
-  { value: "content", label: "Content", icon: Layers },
-  { value: "reports", label: "Reports", icon: Flag },
-  { value: "themes", label: "Themes", icon: Sparkles },
-  { value: "ideas", label: "Ideas", icon: Lightbulb },
-  { value: "members", label: "Members", icon: Users },
-  { value: "announcements", label: "Notes", icon: Megaphone },
+  { value: "overview", label: "admin.overview", icon: BarChart3 },
+  { value: "content", label: "admin.content", icon: Layers },
+  { value: "reports", label: "admin.reports", icon: Flag },
+  { value: "themes", label: "admin.themes", icon: Sparkles },
+  { value: "ideas", label: "admin.ideas", icon: Lightbulb },
+  { value: "members", label: "admin.members", icon: Users },
+  { value: "announcements", label: "admin.notes", icon: Megaphone },
 ] as const;
 
 export default async function AdminPage({ searchParams }: { searchParams: Promise<{ tab?: string }> }) {
   const params = await searchParams;
-  const tab = tabs.some((t) => t.value === params.tab) ? (params.tab as (typeof tabs)[number]["value"]) : "overview";
+  const t = createT(await getLang());
+  const tab = tabs.some((item) => item.value === params.tab) ? (params.tab as (typeof tabs)[number]["value"]) : "overview";
   const viewer = await getViewer();
   if (!viewer) redirect("/login?next=/admin");
   if (!isStaff(viewer.profile.role)) redirect("/dashboard");
@@ -93,8 +96,8 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     <div className="space-y-6">
       <PageHeader
         eyebrow="Administration"
-        title="The quiet machinery"
-        description="Keep the practice healthy: content, reports, proposals and the people who make it all happen."
+        title={t("admin.title")}
+        description={t("admin.subtitle")}
         actions={
           <Badge variant="outline" className="gap-1.5 font-mono text-[10px] tracking-wide">
             <Shield className="size-3.5" /> {viewer.profile.role}
@@ -117,7 +120,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
                   : "border-border bg-card text-muted-foreground hover:border-foreground/25 hover:text-foreground"
               )}
             >
-              <Icon className="size-3.5" /> {item.label}
+              <Icon className="size-3.5" /> {t(item.label)}
               {item.value === "reports" && openReports.length ? (
                 <span className={cn("rounded-full px-1.5 font-mono text-[9px]", active ? "bg-background/20" : "bg-brand text-brand-foreground")}>
                   {openReports.length}

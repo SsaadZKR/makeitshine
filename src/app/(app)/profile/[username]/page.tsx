@@ -20,6 +20,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { getViewer } from "@/lib/auth";
 import { getProfileBundle, getProfileByUsername } from "@/lib/data";
+import { createT } from "@/lib/i18n";
+import { getLang } from "@/lib/server-lang";
 import { categoryAccent } from "@/lib/site";
 import { cn, formatDate } from "@/lib/utils";
 
@@ -33,6 +35,7 @@ export async function generateMetadata({ params }: { params: Promise<{ username:
 
 export default async function ProfilePage({ params }: { params: Promise<{ username: string }> }) {
   const { username } = await params;
+  const t = createT(await getLang());
   const profile = await getProfileByUsername(username);
   if (!profile) notFound();
 
@@ -73,7 +76,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ userna
             {isSelf ? (
               <Button asChild variant="outline" size="sm" className="gap-1.5">
                 <Link href="/settings">
-                  <Settings className="size-3.5" /> Edit profile
+                  <Settings className="size-3.5" /> {t("profile.edit")}
                 </Link>
               </Button>
             ) : null}
@@ -90,9 +93,9 @@ export default async function ProfilePage({ params }: { params: Promise<{ userna
 
       <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatCard label="Completed" value={stats.completed} hint="Missions finished" icon={<Check className="size-4" />} />
-        <StatCard label="Weeks active" value={stats.weeksActive} hint="Different days with a finish" icon={<CalendarDays className="size-4" />} />
-        <StatCard label="Experiences" value={stats.experiences} hint="New things tried" icon={<Compass className="size-4" />} />
-        <StatCard label="In progress" value={stats.inProgress} hint="Open loops" icon={<Sparkles className="size-4" />} />
+        <StatCard label={t("profile.weeksActive")} value={stats.weeksActive} hint="Different days with a finish" icon={<CalendarDays className="size-4" />} />
+        <StatCard label={t("profile.experiences")} value={stats.experiences} hint="New things tried" icon={<Compass className="size-4" />} />
+        <StatCard label={t("profile.inProgress")} value={stats.inProgress} hint="Open loops" icon={<Sparkles className="size-4" />} />
       </section>
 
       {!isSelf && (!profile.is_public || !profile.show_activity) ? (
@@ -106,7 +109,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ userna
         <div className="space-y-6">
           <section>
             <SectionHeading
-              title="Completed missions"
+              title={t("profile.completed")}
               description={isSelf ? "Everything you've finished so far." : "What this member has finished."}
             />
             <div className="mt-3 space-y-2">
@@ -136,7 +139,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ userna
 
           {inProgress.length ? (
             <section>
-              <SectionHeading title="Currently doing" description="Open loops, gently held." />
+              <SectionHeading title={t("profile.doing")} description="Open loops, gently held." />
               <div className="mt-3 grid gap-2 sm:grid-cols-2">
                 {inProgress.map((participation) => (
                   <Link
@@ -150,7 +153,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ userna
                       {participation.challenge.category?.name ?? "Challenge"}
                     </span>
                     <p className="mt-2 truncate text-[12.5px] font-medium">{participation.challenge.title}</p>
-                    <p className="font-mono text-[9.5px] uppercase tracking-wide text-muted-foreground">In progress</p>
+                    <p className="font-mono text-[9.5px] uppercase tracking-wide text-muted-foreground">{t("profile.inProgress")}</p>
                   </Link>
                 ))}
               </div>
@@ -159,8 +162,8 @@ export default async function ProfilePage({ params }: { params: Promise<{ userna
 
           <section>
             <SectionHeading
-              title="Reflections"
-              description={isSelf ? "Private and shared reflections you've written." : "Reflections this member chose to share."}
+              title={t("profile.reflections")}
+              description={isSelf ? t("profile.reflections") : t("common.shared")}
             />
             <div className="mt-3 space-y-3">
               {reflections.map((reflection) => (
@@ -195,7 +198,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ userna
           <section className="surface p-5">
             <div className="flex items-center gap-2">
               <Award className="size-4 text-muted-foreground" />
-              <p className="eyebrow">Achievements</p>
+              <p className="eyebrow">{t("profile.achievements")}</p>
             </div>
             <div className="mt-4 space-y-2.5">
               {achievements.map((item) => (
@@ -218,12 +221,12 @@ export default async function ProfilePage({ params }: { params: Promise<{ userna
 
           {isSelf ? (
             <section className="rounded-xl border border-dashed border-border p-5">
-              <p className="eyebrow">Your settings</p>
+              <p className="eyebrow">{t("profile.settings")}</p>
               <p className="mt-2 text-[12.5px] leading-6 text-muted-foreground">
                 Change your name, bio, photo and who can see your activity.
               </p>
               <Button asChild variant="brand" size="sm" className="mt-4 w-full">
-                <Link href="/settings">Open settings</Link>
+                <Link href="/settings">{t("profile.openSettings")}</Link>
               </Button>
             </section>
           ) : null}

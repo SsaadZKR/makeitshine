@@ -6,17 +6,19 @@ import { PageHeader } from "@/components/page-header";
 import { UserAvatar } from "@/components/user-avatar";
 import { Button } from "@/components/ui/button";
 import { getLeaderboard } from "@/lib/data";
+import { createT } from "@/lib/i18n";
+import { getLang } from "@/lib/server-lang";
 import { cn } from "@/lib/utils";
 import type { LeaderboardKind } from "@/lib/types";
 import { filterChipClass } from "@/components/filter-chip";
 
 export const dynamic = "force-dynamic";
 
-const boards: { kind: LeaderboardKind; label: string; description: string }[] = [
-  { kind: "consistent", label: "Most consistent", description: "Weeks active — showing up matters more than intensity." },
-  { kind: "completed", label: "Most completed", description: "Challenges finished, big and small." },
-  { kind: "helpful", label: "Most helpful", description: "Helpful reactions from other members." },
-  { kind: "creative", label: "Most creative", description: "Things made from scratch." },
+const boards: { kind: LeaderboardKind; label: string }[] = [
+  { kind: "consistent", label: "leaderboard.consistent" },
+  { kind: "completed", label: "leaderboard.completed" },
+  { kind: "helpful", label: "leaderboard.helpful" },
+  { kind: "creative", label: "leaderboard.creative" },
 ];
 
 export default async function LeaderboardPage({
@@ -25,6 +27,7 @@ export default async function LeaderboardPage({
   searchParams: Promise<{ board?: string }>;
 }) {
   const params = await searchParams;
+  const t = createT(await getLang());
   const board = boards.some((b) => b.kind === params.board) ? (params.board as LeaderboardKind) : "consistent";
   const entries = await getLeaderboard(board, 20);
   const active = boards.find((b) => b.kind === board)!;
@@ -34,12 +37,12 @@ export default async function LeaderboardPage({
     <div className="space-y-6">
       <PageHeader
         eyebrow="Leaderboard"
-        title="Progress worth noticing"
-        description="Recognition for effort, curiosity and helping other people. No streak to protect, no rank to chase."
+        title={t("leaderboard.title")}
+        description={t("leaderboard.subtitle")}
         actions={
           <Button asChild variant="outline" size="sm">
             <Link href={`/explore?board=${board}`}>
-              Explore more <ArrowUpRight className="size-3.5" />
+              {t("nav.explore")} <ArrowUpRight className="size-3.5" />
             </Link>
           </Button>
         }
@@ -52,7 +55,7 @@ export default async function LeaderboardPage({
             href={`/leaderboard?board=${item.kind}`}
             className={filterChipClass(board === item.kind)}
           >
-            {item.label}
+            {t(item.label)}
           </Link>
         ))}
       </div>
@@ -94,8 +97,7 @@ export default async function LeaderboardPage({
       <section className="overflow-hidden rounded-xl border border-border bg-card">
         <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <div>
-            <h2 className="font-heading text-[17px] font-medium">{active.label}</h2>
-            <p className="mt-0.5 text-[11.5px] text-muted-foreground">{active.description}</p>
+            <h2 className="font-heading text-[17px] font-medium">{t(active.label)}</h2>
           </div>
           <span className="font-mono text-[10px] uppercase tracking-wide text-muted-foreground">{entries.length} members</span>
         </div>

@@ -5,6 +5,7 @@ import { AlertCircle, CheckCircle2, Lock, Send } from "lucide-react";
 import { useActionState } from "react";
 
 import { saveReflectionAction } from "@/app/actions/challenges";
+import { useLanguage } from "@/components/language-provider";
 import { SubmitButton } from "@/components/submit-button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -26,6 +27,7 @@ export function ReflectionForm({
   demo?: boolean;
 }) {
   const [state, formAction] = useActionState<State, FormData>(saveReflectionAction, null);
+  const { t } = useLanguage();
   const [isPublic, setIsPublic] = React.useState(false);
 
   return (
@@ -42,7 +44,7 @@ export function ReflectionForm({
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="experience">What happened?</Label>
+        <Label htmlFor="experience">{t("reflection.what")}</Label>
         <Textarea
           id="experience"
           name="experience"
@@ -55,7 +57,7 @@ export function ReflectionForm({
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="difficulty">What was difficult?</Label>
+        <Label htmlFor="difficulty">{t("reflection.hard")}</Label>
         <Textarea
           id="difficulty"
           name="difficulty"
@@ -67,7 +69,7 @@ export function ReflectionForm({
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="learned">What did you learn?</Label>
+        <Label htmlFor="learned">{t("reflection.learned")}</Label>
         <Textarea
           id="learned"
           name="learned"
@@ -86,7 +88,7 @@ export function ReflectionForm({
             defaultChecked
             className="size-4 rounded border-border accent-[var(--brand)]"
           />
-          I would do something like this again
+          {t("reflection.repeat")}
         </label>
         <div className="flex items-center gap-2.5">
           {isPublic ? <Send className="size-3.5 text-muted-foreground" /> : <Lock className="size-3.5 text-muted-foreground" />}
@@ -118,7 +120,7 @@ export function ReflectionForm({
           {demo ? "Demo mode — this form will not save." : "You can edit or delete this later."}
         </p>
         <SubmitButton variant="brand" pendingLabel="Saving reflection…">
-          Save reflection
+          {t("reflection.save")}
         </SubmitButton>
       </div>
     </form>
