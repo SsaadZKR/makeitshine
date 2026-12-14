@@ -10,7 +10,7 @@ export const navItems = [
   { href: "/dashboard", label: "nav.today", icon: "house" },
   { href: "/tracker", label: "nav.dailyCheckIn", icon: "calendar" },
   { href: "/time", label: "nav.dailyTime", icon: "clock" },
-  { href: "/goals", label: "goals.title", icon: "lock" },
+  { href: "/goals", label: "goals.title", icon: "network" },
   { href: "/challenges", label: "nav.challenges", icon: "compass" },
   { href: "/explore", label: "nav.explore", icon: "sparkles" },
   { href: "/community", label: "nav.community", icon: "messages-square" },

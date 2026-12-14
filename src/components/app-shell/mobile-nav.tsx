@@ -8,11 +8,11 @@ import {
   CalendarDays,
   Clock,
   Compass,
-  Lock,
   House,
   LogOut,
   MessagesSquare,
   MoreHorizontal,
+  Network,
   Settings,
   Shield,
   Sparkles,
@@ -188,7 +188,7 @@ export function MobileNav({
                 onClick={() => setOpen(false)}
                 className={cn("flex h-11 items-center gap-3 rounded-lg px-2.5 text-[13.5px] font-medium text-muted-foreground hover:bg-muted hover:text-foreground", isActive("/goals") && "bg-sidebar-accent text-foreground")}
               >
-                <Lock className="size-[18px]" /> {t("goals.title")}
+                <Network className="size-[18px]" /> {t("goals.title")}
               </Link>
               <Link
                 href="/notifications"
